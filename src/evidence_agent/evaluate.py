@@ -1,0 +1,69 @@
+"""Retrieval metrics with bootstrap intervals and paired significance tests."""
+
+from __future__ import annotations
+
+import numpy as np
+
+from .corpus import Question
+from .retrieval import Retriever, rank_documents
+
+
+def gold_ranks(retriever: Retriever, questions: list[Question]) -> np.ndarray:
+    """1-based rank of each question's source abstract."""
+    return np.array([rank_documents(retriever, q.text).index(q.pmid) + 1 for q in questions])
+
+
+def recall_at(ranks: np.ndarray, k: int) -> np.ndarray:
+    return (ranks <= k).astype(float)
+
+
+def bootstrap_ci(
+    values: np.ndarray, level: float = 0.95, draws: int = 5000, seed: int = 0
+) -> tuple[float, float]:
+    """Percentile interval for the mean, resampling questions."""
+    rng = np.random.default_rng(seed)
+    means = values[rng.integers(0, len(values), (draws, len(values)))].mean(axis=1)
+    tail = (1 - level) / 2
+    low, high = np.quantile(means, [tail, 1 - tail])
+    return float(low), float(high)
+
+
+def paired_permutation_p(
+    a: np.ndarray, b: np.ndarray, draws: int = 10000, seed: int = 0
+) -> float:
+    """Two-sided p-value for mean(a) != mean(b), flipping signs within question."""
+    diff = a - b
+    observed = abs(diff.mean())
+    signs = np.random.default_rng(seed).choice([-1, 1], size=(draws, len(diff)))
+    extreme = np.abs((signs * diff).mean(axis=1)) >= observed - 1e-12
+    return float((extreme.sum() + 1) / (draws + 1))
+
+
+def compare(retrievers: dict[str, Retriever], questions: list[Question]) -> dict:
+    """Metrics per retriever, plus paired tests of reciprocal rank with Holm correction."""
+    ranks = {name: gold_ranks(r, questions) for name, r in retrievers.items()}
+    metrics = {}
+    for name, r in ranks.items():
+        columns = {"recall@1": recall_at(r, 1), "recall@5": recall_at(r, 5), "mrr": 1 / r}
+        metrics[name] = {
+            m: {"mean": float(v.mean()), "ci95": bootstrap_ci(v)} for m, v in columns.items()
+        }
+
+    names = list(ranks)
+    tests = []
+    for i, a in enumerate(names):
+        for b in names[i + 1 :]:
+            diff = 1 / ranks[a] - 1 / ranks[b]
+            tests.append(
+                {
+                    "pair": f"{a} - {b}",
+                    "mrr_diff": float(diff.mean()),
+                    "ci95": bootstrap_ci(diff),
+                    "p": paired_permutation_p(1 / ranks[a], 1 / ranks[b]),
+                }
+            )
+    running = 0.0
+    for position, test in enumerate(sorted(tests, key=lambda t: t["p"])):
+        running = max(running, min(1.0, test["p"] * (len(tests) - position)))
+        test["p_holm"] = running
+    return {"n_questions": len(questions), "metrics": metrics, "tests": tests}
