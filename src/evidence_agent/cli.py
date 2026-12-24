@@ -1,0 +1,46 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from .corpus import download, load
+from .evaluate import compare
+from .retrieval import BM25, LSA, Hybrid, search
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="evidence-agent")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("search", help="search the abstracts, no API key needed").add_argument("query")
+    commands.add_parser("ask", help="ask the agent, needs Claude API access").add_argument("question")
+    evaluate = commands.add_parser("eval", help="compare the retrievers")
+    evaluate.add_argument("--out", type=Path, default=Path("results/retrieval.json"))
+    args = parser.parse_args()
+
+    passages, questions = load(download())
+    bm25 = BM25(passages)
+
+    if args.command == "search":
+        for passage, score in search(bm25, args.query):
+            print(f"{score:6.2f}  PMID {passage.pmid}  {passage.section}\n        {passage.text[:200]}\n")
+        return
+
+    if args.command == "ask":
+        from .agent import EvidenceAgent
+
+        answer = EvidenceAgent(bm25).ask(args.question)
+        print(answer.text)
+        if answer.unsupported:
+            print("\nWARNING, cited but never retrieved:", ", ".join(answer.unsupported))
+        return
+
+    lsa = LSA(passages)
+    report = compare({"bm25": bm25, "lsa": lsa, "hybrid": Hybrid(bm25, lsa)}, questions)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
