@@ -1,1 +1,56 @@
-# pubmed-evidence-agent
+# PubMed Evidence Agent
+
+An agent that answers yes/no/maybe biomedical questions from PubMed abstracts. It searches, reads, cites its sources, and has every citation checked against what it actually retrieved.
+
+The retrieval underneath is chosen by measurement: three methods compared on 1,000 questions, with confidence intervals and paired tests.
+
+## Retrieval results
+
+| Method | Recall@1 (95% CI) | Recall@5 (95% CI) | MRR |
+|---|---|---|---|
+| **BM25** | **0.947** (0.933–0.960) | **0.981** (0.972–0.989) | **0.962** |
+| Hybrid (BM25 + LSA, rank fusion) | 0.882 (0.861–0.901) | 0.966 (0.954–0.977) | 0.919 |
+| LSA (256 dimensions) | 0.800 (0.775–0.824) | 0.929 (0.913–0.944) | 0.858 |
+
+BM25 beats the hybrid by 0.044 MRR (95% CI 0.033–0.055; paired permutation test, Holm-corrected p < 0.001), so the agent uses BM25. Fusing in a weaker retriever made results worse.
+
+Full numbers: [`results/retrieval.json`](results/retrieval.json).
+
+## How it works
+
+1. **Corpus.** 1,000 labelled [PubMedQA](https://github.com/pubmedqa/pubmedqa) abstracts, split by section. The authors' conclusions are left out so they can't leak the answer.
+2. **Agent.** Claude gets two tools, `search_abstracts` and `read_abstract`, and decides when it has enough evidence.
+3. **Citation check.** Any cited PMID that no tool returned is flagged as unsupported.
+
+## Run it
+
+```bash
+pip install -e ".[agent,dev]"
+evidence-agent search "statins and stroke risk"   # no API key needed
+evidence-agent eval                               # reproduces the table
+pytest
+```
+
+The agent needs Claude API access:
+
+```bash
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+evidence-agent ask "Does aspirin reduce stroke risk?"
+```
+
+## Limits
+
+- **The retrieval task is easy.** Each question was written from one abstract and shares its vocabulary, which favours BM25. Only 1,000 abstracts compete, so expect lower scores on all of PubMed.
+- **LSA is a light dense baseline.** A neural embedding model could change the ranking and has not been tested.
+- **The agent's answers have not been scored yet.** Its loop is tested against a scripted client, not the live model.
+- **The citation check catches invented PMIDs only.** It does not verify that an abstract supports the claim.
+- Research tool, not medical advice.
+
+## Next
+
+- [ ] Score the agent's verdicts against the PubMedQA labels, with a majority-class baseline
+- [ ] Add distractor abstracts and measure how recall falls as the corpus grows
+- [ ] Compare a neural embedding model
+- [ ] Break errors down by question type and length
+
+Data: PubMedQA (Jin et al., 2019), MIT licence.
