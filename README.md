@@ -1,8 +1,10 @@
-# PubMed Evidence Agent
+# PubMed Evidence Agent: Cited Answers from Medical Research
 
 An agent that answers yes/no/maybe biomedical questions from PubMed abstracts. It searches, reads, cites its sources, and has every citation checked against what it actually retrieved.
 
 The retrieval underneath is chosen by measurement: three methods compared on 1,000 questions, with confidence intervals and paired tests.
+
+**Who it is for:** researchers doing a first pass over the literature, who need to trace every claim to its source.
 
 ## Retrieval results
 
