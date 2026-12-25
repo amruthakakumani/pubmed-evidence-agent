@@ -53,6 +53,6 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 - [ ] Score the agent's verdicts against the PubMedQA labels, with a majority-class baseline
 - [ ] Add distractor abstracts and measure how recall falls as the corpus grows
 - [ ] Compare a neural embedding model
-- [ ] Break errors down by question type and length
+- [ ] Break errors down by question type and length ([plan](docs/retrieval-errors-plan.md), in progress)
 
 Data: PubMedQA (Jin et al., 2019), MIT licence.
