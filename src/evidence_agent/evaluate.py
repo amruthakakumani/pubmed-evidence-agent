@@ -39,6 +39,34 @@ def paired_permutation_p(
     return float((extreme.sum() + 1) / (draws + 1))
 
 
+def group_difference(
+    a: np.ndarray, b: np.ndarray, draws: int = 5000, seed: int = 0
+) -> dict:
+    """mean(a) - mean(b) for two separate groups of questions.
+
+    The interval resamples within each group. The two-sided p-value shuffles
+    which questions belong to which group. Use paired_permutation_p instead when
+    the same questions are scored twice.
+    """
+    rng = np.random.default_rng(seed)
+    observed = a.mean() - b.mean()
+    boot = (
+        a[rng.integers(0, len(a), (draws, len(a)))].mean(axis=1)
+        - b[rng.integers(0, len(b), (draws, len(b)))].mean(axis=1)
+    )
+    low, high = np.quantile(boot, [0.025, 0.975])
+
+    pooled = np.concatenate([a, b])
+    shuffled = rng.permuted(np.tile(pooled, (draws, 1)), axis=1)
+    null = shuffled[:, : len(a)].mean(axis=1) - shuffled[:, len(a) :].mean(axis=1)
+    extreme = np.abs(null) >= abs(observed) - 1e-12
+    return {
+        "diff": float(observed),
+        "ci95": (float(low), float(high)),
+        "p": float((extreme.sum() + 1) / (draws + 1)),
+    }
+
+
 def compare(retrievers: dict[str, Retriever], questions: list[Question]) -> dict:
     """Metrics per retriever, plus paired tests of reciprocal rank with Holm correction."""
     ranks = {name: gold_ranks(r, questions) for name, r in retrievers.items()}

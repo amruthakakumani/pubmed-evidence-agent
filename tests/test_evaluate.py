@@ -1,7 +1,13 @@
 import numpy as np
 
 from evidence_agent.corpus import Passage, Question
-from evidence_agent.evaluate import bootstrap_ci, compare, paired_permutation_p, recall_at
+from evidence_agent.evaluate import (
+    bootstrap_ci,
+    compare,
+    group_difference,
+    paired_permutation_p,
+    recall_at,
+)
 from evidence_agent.retrieval import BM25
 
 
@@ -35,3 +41,27 @@ def test_holm_never_lowers_a_p_value():
     assert len(report["tests"]) == 3
     assert all(t["p_holm"] >= t["p"] for t in report["tests"])
     assert report["metrics"]["a"]["recall@1"]["mean"] == 1
+
+
+def test_group_difference_direction_and_size():
+    a, b = np.repeat([1.0, 0.0], [90, 10]), np.repeat([1.0, 0.0], [60, 60])
+    result = group_difference(a, b)
+    assert np.isclose(result["diff"], 0.4)
+    assert result["ci95"][0] > 0.2 and result["p"] < 0.001
+    assert np.isclose(group_difference(b, a)["diff"], -0.4)
+
+
+def test_group_difference_calibration_at_the_planned_sizes_and_recall():
+    """No true difference: count false alarms and how often the interval holds 0."""
+    rng = np.random.default_rng(4)
+    runs = [
+        group_difference(
+            rng.binomial(1, 0.947, 398).astype(float),
+            rng.binomial(1, 0.947, 316).astype(float),
+            draws=300,
+            seed=i,
+        )
+        for i in range(400)
+    ]
+    assert np.mean([r["p"] < 0.05 for r in runs]) < 0.08
+    assert np.mean([r["ci95"][0] <= 0 <= r["ci95"][1] for r in runs]) > 0.90
