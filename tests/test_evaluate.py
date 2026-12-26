@@ -5,6 +5,7 @@ from evidence_agent.evaluate import (
     bootstrap_ci,
     compare,
     group_difference,
+    holm,
     paired_permutation_p,
     recall_at,
 )
@@ -65,3 +66,10 @@ def test_group_difference_calibration_at_the_planned_sizes_and_recall():
     ]
     assert np.mean([r["p"] < 0.05 for r in runs]) < 0.08
     assert np.mean([r["ci95"][0] <= 0 <= r["ci95"][1] for r in runs]) > 0.90
+
+
+def test_holm_matches_a_worked_example():
+    # Smallest p is tripled, the next doubled, and no later value may drop below it.
+    assert np.allclose(holm([0.04, 0.01, 0.03]), [0.06, 0.03, 0.06])
+    assert holm([0.9, 0.8]) == [1.0, 1.0]
+    assert holm([]) == []

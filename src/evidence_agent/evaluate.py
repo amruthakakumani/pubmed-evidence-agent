@@ -67,6 +67,15 @@ def group_difference(
     }
 
 
+def holm(p_values: list[float]) -> list[float]:
+    """Holm's step-down adjustment, returned in the order given."""
+    adjusted, running = [0.0] * len(p_values), 0.0
+    for position, i in enumerate(sorted(range(len(p_values)), key=p_values.__getitem__)):
+        running = max(running, min(1.0, p_values[i] * (len(p_values) - position)))
+        adjusted[i] = running
+    return adjusted
+
+
 def compare(retrievers: dict[str, Retriever], questions: list[Question]) -> dict:
     """Metrics per retriever, plus paired tests of reciprocal rank with Holm correction."""
     ranks = {name: gold_ranks(r, questions) for name, r in retrievers.items()}
@@ -90,8 +99,6 @@ def compare(retrievers: dict[str, Retriever], questions: list[Question]) -> dict
                     "p": paired_permutation_p(1 / ranks[a], 1 / ranks[b]),
                 }
             )
-    running = 0.0
-    for position, test in enumerate(sorted(tests, key=lambda t: t["p"])):
-        running = max(running, min(1.0, test["p"] * (len(tests) - position)))
-        test["p_holm"] = running
+    for test, adjusted in zip(tests, holm([t["p"] for t in tests]), strict=True):
+        test["p_holm"] = adjusted
     return {"n_questions": len(questions), "metrics": metrics, "tests": tests}
