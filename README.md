@@ -16,6 +16,8 @@ The retrieval underneath is chosen by measurement: three methods compared on 1,0
 
 BM25 beats the hybrid by 0.044 MRR (95% CI 0.033–0.055; paired permutation test, Holm-corrected p < 0.001), so the agent uses BM25. Fusing in a weaker retriever made results worse.
 
+**Where it fails:** short questions. BM25 misses 8.5% of questions of 11 words or fewer, against 2.2% of those with 15 or more (difference 6.3 points, 95% CI 3.2 to 9.5). [Full error analysis](docs/retrieval-errors.md).
+
 Full numbers: [`results/retrieval.json`](results/retrieval.json).
 
 ## How it works
@@ -30,6 +32,7 @@ Full numbers: [`results/retrieval.json`](results/retrieval.json).
 pip install -e ".[agent,dev]"
 evidence-agent search "statins and stroke risk"   # no API key needed
 evidence-agent eval                               # reproduces the table
+evidence-agent errors                             # recall by question type
 pytest
 ```
 
@@ -53,6 +56,7 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 - [ ] Score the agent's verdicts against the PubMedQA labels, with a majority-class baseline
 - [ ] Add distractor abstracts and measure how recall falls as the corpus grows
 - [ ] Compare a neural embedding model
-- [ ] Break errors down by question type and length ([plan](docs/retrieval-errors-plan.md), in progress)
+- [x] Break errors down by [question type and length](docs/retrieval-errors.md)
+- [ ] Read the 53 questions BM25 misses and sort them by cause
 
 Data: PubMedQA (Jin et al., 2019), MIT licence.
