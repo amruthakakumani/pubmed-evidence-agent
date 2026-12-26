@@ -1,6 +1,11 @@
 import numpy as np
 
-from evidence_agent.breakdown import group_table, label_questions, planned_tests
+from evidence_agent.breakdown import (
+    group_table,
+    label_questions,
+    planned_tests,
+    within_other_split,
+)
 from evidence_agent.corpus import Question
 
 DIRECT_SHORT = "Is it safe?"
@@ -27,3 +32,16 @@ def test_planned_tests_have_the_right_sign_and_correction():
     assert [t["difference"] for t in tests] == ["titled - direct", "long - short"]
     assert all(t["diff"] == 1 for t in tests)
     assert all(t["p"] < 0.001 and t["p_holm"] >= t["p"] for t in tests)
+
+
+def test_a_gap_caused_only_by_length_vanishes_within_length_bands():
+    """Long questions always hit and short ones never do; form has no effect of its own."""
+    form = np.array(["titled"] * 40 + ["direct"] * 40)
+    length = np.array(["long"] * 30 + ["short"] * 10 + ["long"] * 10 + ["short"] * 30)
+    ranks = np.where(length == "long", 1, 9)
+    labels = {"form": form, "length": length}
+    assert np.isclose(planned_tests(ranks, labels)[0]["diff"], 0.5)
+    rows = within_other_split(ranks, labels)
+    by_form = [r["diff"] for r in rows if r["difference"] == "titled - direct"]
+    assert by_form == [0, 0]
+    assert all(r["diff"] == 1 for r in rows if r["difference"] == "long - short")

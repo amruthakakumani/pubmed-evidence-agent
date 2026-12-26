@@ -53,3 +53,41 @@ def planned_tests(ranks: np.ndarray, labels: dict[str, np.ndarray]) -> list[dict
     for test, adjusted in zip(tests, holm([t["p"] for t in tests]), strict=True):
         test["p_holm"] = adjusted
     return tests
+
+
+def within_other_split(ranks: np.ndarray, labels: dict[str, np.ndarray]) -> list[dict]:
+    """Repeat each planned difference inside every level of the other split.
+
+    Titled questions tend to be longer, so a gap in one split could really come
+    from the other. A gap that survives here is not explained by that overlap.
+    These are smaller groups, so they get intervals but no tests.
+    """
+    hits = recall_at(ranks, 1)
+    rows = []
+    for split, (a, b) in HYPOTHESES.items():
+        other = next(name for name in SPLITS if name != split)
+        for level in SPLITS[other][1]:
+            inside = labels[other] == level
+            group_a, group_b = (hits[inside & (labels[split] == g)] for g in (a, b))
+            if len(group_a) and len(group_b):
+                result = group_difference(group_a, group_b)
+                rows.append(
+                    {
+                        "difference": f"{a} - {b}",
+                        "within": level,
+                        "questions": [len(group_a), len(group_b)],
+                        "diff": result["diff"],
+                        "ci95": result["ci95"],
+                    }
+                )
+    return rows
+
+
+def report(ranks: dict[str, np.ndarray], questions: list[Question], main: str = "bm25") -> dict:
+    """Everything the plan asks for except reading the misses."""
+    labels = label_questions(questions)
+    return {
+        "planned_tests": {"retriever": main, "tests": planned_tests(ranks[main], labels)},
+        "within_other_split": {"retriever": main, "rows": within_other_split(ranks[main], labels)},
+        "groups": {name: group_table(r, labels) for name, r in ranks.items()},
+    }

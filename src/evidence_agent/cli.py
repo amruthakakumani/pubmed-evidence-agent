@@ -4,8 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
+from . import breakdown
 from .corpus import download, load
-from .evaluate import compare
+from .evaluate import compare, gold_ranks
 from .retrieval import BM25, LSA, Hybrid, search
 
 
@@ -16,6 +17,8 @@ def main() -> None:
     commands.add_parser("ask", help="ask the agent, needs Claude API access").add_argument("question")
     evaluate = commands.add_parser("eval", help="compare the retrievers")
     evaluate.add_argument("--out", type=Path, default=Path("results/retrieval.json"))
+    errors = commands.add_parser("errors", help="break recall down by question type")
+    errors.add_argument("--out", type=Path, default=Path("results/retrieval_errors.json"))
     args = parser.parse_args()
 
     passages, questions = load(download())
@@ -36,7 +39,12 @@ def main() -> None:
         return
 
     lsa = LSA(passages)
-    report = compare({"bm25": bm25, "lsa": lsa, "hybrid": Hybrid(bm25, lsa)}, questions)
+    retrievers = {"bm25": bm25, "lsa": lsa, "hybrid": Hybrid(bm25, lsa)}
+    if args.command == "errors":
+        ranks = {name: gold_ranks(r, questions) for name, r in retrievers.items()}
+        report = breakdown.report(ranks, questions)
+    else:
+        report = compare(retrievers, questions)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
