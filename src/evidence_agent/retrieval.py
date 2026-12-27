@@ -32,6 +32,10 @@ class BM25:
         tf.data = idf[tf.indices] * tf.data * (k1 + 1) / (tf.data + norm[rows])
         self._weights = tf
 
+    def words(self, text: str) -> set[str]:
+        """The distinct words BM25 sees: lower case, common words removed, no stemming."""
+        return set(self._vectorizer.build_analyzer()(text))
+
     def scores(self, query: str) -> np.ndarray:
         q = self._vectorizer.transform([query])
         q.data[:] = 1

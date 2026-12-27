@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import breakdown
+from . import breakdown, misses
 from .corpus import download, load
 from .evaluate import compare, gold_ranks
 from .retrieval import BM25, LSA, Hybrid, search
@@ -43,6 +43,8 @@ def main() -> None:
     if args.command == "errors":
         ranks = {name: gold_ranks(r, questions) for name, r in retrievers.items()}
         report = breakdown.report(ranks, questions)
+        listing = misses.list_misses(bm25, questions, ranks["bm25"])
+        misses.write(listing, args.out.parent / "misses.json")
     else:
         report = compare(retrievers, questions)
     args.out.parent.mkdir(parents=True, exist_ok=True)
