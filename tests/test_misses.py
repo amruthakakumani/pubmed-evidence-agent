@@ -1,7 +1,7 @@
 import numpy as np
 
 from evidence_agent.corpus import Passage, Question
-from evidence_agent.misses import list_misses
+from evidence_agent.misses import list_misses, word_overlap
 from evidence_agent.retrieval import BM25
 
 PASSAGES = [
@@ -26,3 +26,16 @@ def test_only_misses_are_listed_with_the_words_that_failed():
 def test_words_are_lower_case_and_not_stemmed():
     words = BM25(PASSAGES).words("The Hospitals and THE hospital")
     assert words == {"hospitals", "hospital"}
+
+
+def test_overlap_counts_each_word_once_and_groups_by_count():
+    questions = [
+        Question("1", "bleeding bleeding balloon", "yes"),  # 1 of 2 words found
+        Question("2", "double balloon enteroscopy tumour", "yes"),  # all 4 found
+    ]
+    table = word_overlap(BM25(PASSAGES), questions, np.array([2, 1]))
+    assert table["share_found"]["missed"]["mean"] == 0.5
+    assert table["share_found"]["ranked first"]["mean"] == 1
+    groups = table["recall@1_by_words_found"]
+    assert groups["0-1"]["missed"] == 1 and groups["4-5"]["missed"] == 0
+    assert set(groups) == {"0-1", "4-5"}

@@ -43,6 +43,7 @@ def main() -> None:
     if args.command == "errors":
         ranks = {name: gold_ranks(r, questions) for name, r in retrievers.items()}
         report = breakdown.report(ranks, questions)
+        report["exploratory_word_overlap"] = misses.word_overlap(bm25, questions, ranks["bm25"])
         listing = misses.list_misses(bm25, questions, ranks["bm25"])
         misses.write(listing, args.out.parent / "misses.json")
     else:
