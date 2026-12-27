@@ -1,3 +1,7 @@
+import csv
+import json
+from pathlib import Path
+
 import numpy as np
 
 from evidence_agent.corpus import Passage, Question
@@ -39,3 +43,19 @@ def test_overlap_counts_each_word_once_and_groups_by_count():
     groups = table["recall@1_by_words_found"]
     assert groups["0-1"]["missed"] == 1 and groups["4-5"]["missed"] == 0
     assert set(groups) == {"0-1", "4-5"}
+
+
+def test_every_published_miss_has_exactly_one_valid_cause():
+    results = Path(__file__).parents[1] / "results"
+    misses = json.loads((results / "misses.json").read_text(encoding="utf-8"))
+    with (results / "miss_causes.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert sorted(r["pmid"] for r in rows) == sorted(m["pmid"] for m in misses)
+    assert {r["cause"] for r in rows} == {
+        "abbreviation",
+        "word form",
+        "different words",
+        "vague question",
+        "close competitor",
+    }
+    assert all(r["evidence"] for r in rows)

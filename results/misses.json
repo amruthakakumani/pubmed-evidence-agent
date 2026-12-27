@@ -1,0 +1,919 @@
+[
+  {
+    "pmid": "24139705",
+    "question": "Telemedicine and type 1 diabetes: is technology per se sufficient to improve glycaemic control?",
+    "rank": 491,
+    "ranked_first": "27456836",
+    "words_found": [],
+    "words_missing": [
+      "control",
+      "diabetes",
+      "glycaemic",
+      "improve",
+      "se",
+      "sufficient",
+      "technology",
+      "telemedicine",
+      "type"
+    ]
+  },
+  {
+    "pmid": "20064872",
+    "question": "Can the prognosis of polymyalgia rheumatica be predicted at disease onset?",
+    "rank": 465,
+    "ranked_first": "18667100",
+    "words_found": [],
+    "words_missing": [
+      "disease",
+      "onset",
+      "polymyalgia",
+      "predicted",
+      "prognosis",
+      "rheumatica"
+    ]
+  },
+  {
+    "pmid": "11296674",
+    "question": "Prostatic syndrome and pleural effusion: are they different diseases?",
+    "rank": 448,
+    "ranked_first": "22972546",
+    "words_found": [],
+    "words_missing": [
+      "different",
+      "diseases",
+      "effusion",
+      "pleural",
+      "prostatic",
+      "syndrome"
+    ]
+  },
+  {
+    "pmid": "19106867",
+    "question": "The Main Gate Syndrome: a new format in mass-casualty victim \"surge\" management?",
+    "rank": 315,
+    "ranked_first": "25186850",
+    "words_found": [],
+    "words_missing": [
+      "casualty",
+      "format",
+      "gate",
+      "main",
+      "management",
+      "mass",
+      "new",
+      "surge",
+      "syndrome",
+      "victim"
+    ]
+  },
+  {
+    "pmid": "18359123",
+    "question": "Is it better to be big?",
+    "rank": 294,
+    "ranked_first": "17916877",
+    "words_found": [],
+    "words_missing": [
+      "better",
+      "big"
+    ]
+  },
+  {
+    "pmid": "23831910",
+    "question": "Double balloon enteroscopy: is it efficacious and safe in a community setting?",
+    "rank": 105,
+    "ranked_first": "17593459",
+    "words_found": [],
+    "words_missing": [
+      "balloon",
+      "community",
+      "double",
+      "efficacious",
+      "enteroscopy",
+      "safe",
+      "setting"
+    ]
+  },
+  {
+    "pmid": "16147837",
+    "question": "Is grandmultiparity an independent risk factor for adverse perinatal outcomes?",
+    "rank": 78,
+    "ranked_first": "22521460",
+    "words_found": [
+      "outcomes",
+      "risk"
+    ],
+    "words_missing": [
+      "adverse",
+      "factor",
+      "grandmultiparity",
+      "independent",
+      "perinatal"
+    ]
+  },
+  {
+    "pmid": "11570976",
+    "question": "Is it Crohn's disease?",
+    "rank": 76,
+    "ranked_first": "9347843",
+    "words_found": [
+      "disease"
+    ],
+    "words_missing": [
+      "crohn"
+    ]
+  },
+  {
+    "pmid": "17610439",
+    "question": "Do hospitals provide lower quality care on weekends?",
+    "rank": 67,
+    "ranked_first": "9920954",
+    "words_found": [
+      "provide"
+    ],
+    "words_missing": [
+      "care",
+      "hospitals",
+      "lower",
+      "quality",
+      "weekends"
+    ]
+  },
+  {
+    "pmid": "26460153",
+    "question": "Cardiac reoperations in octogenarians: Do they really benefit?",
+    "rank": 40,
+    "ranked_first": "19542542",
+    "words_found": [
+      "cardiac"
+    ],
+    "words_missing": [
+      "benefit",
+      "octogenarians",
+      "really",
+      "reoperations"
+    ]
+  },
+  {
+    "pmid": "10411439",
+    "question": "Lloyd-Davies position with Trendelenburg--a disaster waiting to happen?",
+    "rank": 24,
+    "ranked_first": "22497340",
+    "words_found": [
+      "position"
+    ],
+    "words_missing": [
+      "davies",
+      "disaster",
+      "happen",
+      "lloyd",
+      "trendelenburg",
+      "waiting"
+    ]
+  },
+  {
+    "pmid": "20674150",
+    "question": "Validation of the 2009 TNM version in a large multi-institutional cohort of patients treated for renal cell carcinoma: are further improvements needed?",
+    "rank": 18,
+    "ranked_first": "17489316",
+    "words_found": [
+      "patients",
+      "renal",
+      "tnm",
+      "treated"
+    ],
+    "words_missing": [
+      "2009",
+      "carcinoma",
+      "cell",
+      "cohort",
+      "improvements",
+      "institutional",
+      "large",
+      "multi",
+      "needed",
+      "validation",
+      "version"
+    ]
+  },
+  {
+    "pmid": "20813740",
+    "question": "Does β-catenin have a role in pathogenesis of sebaceous cell carcinoma of the eyelid?",
+    "rank": 18,
+    "ranked_first": "8165771",
+    "words_found": [
+      "catenin"
+    ],
+    "words_missing": [
+      "carcinoma",
+      "cell",
+      "does",
+      "eyelid",
+      "pathogenesis",
+      "role",
+      "sebaceous"
+    ]
+  },
+  {
+    "pmid": "15095519",
+    "question": "Are patients with diabetes receiving the same message from dietitians and nurses?",
+    "rank": 16,
+    "ranked_first": "12484580",
+    "words_found": [
+      "diabetes"
+    ],
+    "words_missing": [
+      "dietitians",
+      "message",
+      "nurses",
+      "patients",
+      "receiving"
+    ]
+  },
+  {
+    "pmid": "24599411",
+    "question": "Is gastric cancer different in Korea and the United States?",
+    "rank": 10,
+    "ranked_first": "20082356",
+    "words_found": [
+      "cancer",
+      "gastric"
+    ],
+    "words_missing": [
+      "different",
+      "korea",
+      "states",
+      "united"
+    ]
+  },
+  {
+    "pmid": "10966943",
+    "question": "Amblyopia: is visual loss permanent?",
+    "rank": 9,
+    "ranked_first": "16418930",
+    "words_found": [
+      "amblyopia",
+      "visual"
+    ],
+    "words_missing": [
+      "loss",
+      "permanent"
+    ]
+  },
+  {
+    "pmid": "14697414",
+    "question": "Is there a favorable subset of patients with prostate cancer who develop oligometastases?",
+    "rank": 9,
+    "ranked_first": "15708048",
+    "words_found": [
+      "cancer",
+      "patients",
+      "prostate"
+    ],
+    "words_missing": [
+      "develop",
+      "favorable",
+      "oligometastases",
+      "subset"
+    ]
+  },
+  {
+    "pmid": "18540901",
+    "question": "Transient tachypnea of the newborn (TTN): a role for polymorphisms in the beta-adrenergic receptor (ADRB) encoding genes?",
+    "rank": 9,
+    "ranked_first": "22324545",
+    "words_found": [
+      "ttn"
+    ],
+    "words_missing": [
+      "adrb",
+      "adrenergic",
+      "beta",
+      "encoding",
+      "genes",
+      "newborn",
+      "polymorphisms",
+      "receptor",
+      "role",
+      "tachypnea",
+      "transient"
+    ]
+  },
+  {
+    "pmid": "24751724",
+    "question": "Does ethnicity affect where people with cancer die?",
+    "rank": 7,
+    "ranked_first": "23234860",
+    "words_found": [
+      "cancer",
+      "ethnicity",
+      "people"
+    ],
+    "words_missing": [
+      "affect",
+      "die",
+      "does"
+    ]
+  },
+  {
+    "pmid": "22900881",
+    "question": "Should pulp chamber pulpotomy be seen as a permanent treatment?",
+    "rank": 5,
+    "ranked_first": "10877371",
+    "words_found": [
+      "pulpotomy",
+      "treatment"
+    ],
+    "words_missing": [
+      "chamber",
+      "permanent",
+      "pulp",
+      "seen"
+    ]
+  },
+  {
+    "pmid": "24160268",
+    "question": "\"Would a man smell a rose then throw it away?",
+    "rank": 5,
+    "ranked_first": "18594195",
+    "words_found": [
+      "away"
+    ],
+    "words_missing": [
+      "man",
+      "rose",
+      "smell",
+      "throw"
+    ]
+  },
+  {
+    "pmid": "12221908",
+    "question": "The HELPP syndrome--evidence of a possible systemic inflammatory response in pre-eclampsia?",
+    "rank": 4,
+    "ranked_first": "20602101",
+    "words_found": [
+      "eclampsia",
+      "syndrome"
+    ],
+    "words_missing": [
+      "evidence",
+      "helpp",
+      "inflammatory",
+      "possible",
+      "pre",
+      "response",
+      "systemic"
+    ]
+  },
+  {
+    "pmid": "15000338",
+    "question": "Do family physicians know the costs of medical care?",
+    "rank": 4,
+    "ranked_first": "28359277",
+    "words_found": [
+      "costs",
+      "family",
+      "physicians"
+    ],
+    "words_missing": [
+      "care",
+      "know",
+      "medical"
+    ]
+  },
+  {
+    "pmid": "20850631",
+    "question": "Diagnosis and follow-up in constipated children: should we use ultrasound?",
+    "rank": 4,
+    "ranked_first": "20401819",
+    "words_found": [
+      "constipated",
+      "diagnosis",
+      "ultrasound"
+    ],
+    "words_missing": [
+      "children",
+      "follow",
+      "use"
+    ]
+  },
+  {
+    "pmid": "23356465",
+    "question": "Uniformity of evidence-based treatments in practice?",
+    "rank": 4,
+    "ranked_first": "18832500",
+    "words_found": [
+      "based",
+      "evidence",
+      "treatments"
+    ],
+    "words_missing": [
+      "practice",
+      "uniformity"
+    ]
+  },
+  {
+    "pmid": "10605400",
+    "question": "Is the international normalised ratio (INR) reliable?",
+    "rank": 3,
+    "ranked_first": "15141797",
+    "words_found": [
+      "inr"
+    ],
+    "words_missing": [
+      "international",
+      "normalised",
+      "ratio",
+      "reliable"
+    ]
+  },
+  {
+    "pmid": "21276532",
+    "question": "Does preoperative anemia adversely affect colon and rectal surgery outcomes?",
+    "rank": 3,
+    "ranked_first": "12095973",
+    "words_found": [
+      "anemia",
+      "outcomes",
+      "preoperative"
+    ],
+    "words_missing": [
+      "adversely",
+      "affect",
+      "colon",
+      "does",
+      "rectal",
+      "surgery"
+    ]
+  },
+  {
+    "pmid": "24851767",
+    "question": "Undescended testes: does age at orchiopexy affect survival of the testis?",
+    "rank": 3,
+    "ranked_first": "16564683",
+    "words_found": [
+      "age",
+      "orchiopexy",
+      "survival",
+      "testes",
+      "testis"
+    ],
+    "words_missing": [
+      "affect",
+      "does",
+      "undescended"
+    ]
+  },
+  {
+    "pmid": "26418441",
+    "question": "Can we ease the financial burden of colonoscopy?",
+    "rank": 3,
+    "ranked_first": "22186742",
+    "words_found": [
+      "colonoscopy"
+    ],
+    "words_missing": [
+      "burden",
+      "ease",
+      "financial"
+    ]
+  },
+  {
+    "pmid": "28359277",
+    "question": "Do healthier lifestyles lead to less utilization of healthcare resources?",
+    "rank": 3,
+    "ranked_first": "26485091",
+    "words_found": [
+      "healthcare",
+      "resources",
+      "utilization"
+    ],
+    "words_missing": [
+      "healthier",
+      "lead",
+      "lifestyles"
+    ]
+  },
+  {
+    "pmid": "10759659",
+    "question": "The nurse cystoscopist: a feasible option?",
+    "rank": 2,
+    "ranked_first": "20011163",
+    "words_found": [
+      "nurse"
+    ],
+    "words_missing": [
+      "cystoscopist",
+      "feasible",
+      "option"
+    ]
+  },
+  {
+    "pmid": "12145243",
+    "question": "Are lower fasting plasma glucose levels at diagnosis of type 2 diabetes associated with improved outcomes?",
+    "rank": 2,
+    "ranked_first": "22720085",
+    "words_found": [
+      "diabetes",
+      "diagnosis",
+      "fasting",
+      "glucose",
+      "levels",
+      "outcomes",
+      "plasma",
+      "type"
+    ],
+    "words_missing": [
+      "associated",
+      "improved",
+      "lower"
+    ]
+  },
+  {
+    "pmid": "12607666",
+    "question": "Is extended aortic replacement in acute type A dissection justifiable?",
+    "rank": 2,
+    "ranked_first": "25228241",
+    "words_found": [
+      "acute",
+      "aortic",
+      "dissection",
+      "replacement"
+    ],
+    "words_missing": [
+      "extended",
+      "justifiable",
+      "type"
+    ]
+  },
+  {
+    "pmid": "12855939",
+    "question": "Is ankle/arm pressure predictive for cardiovascular mortality in older patients living in nursing homes?",
+    "rank": 2,
+    "ranked_first": "18378554",
+    "words_found": [
+      "ankle",
+      "arm",
+      "homes",
+      "living",
+      "mortality",
+      "nursing",
+      "patients",
+      "pressure"
+    ],
+    "words_missing": [
+      "cardiovascular",
+      "older",
+      "predictive"
+    ]
+  },
+  {
+    "pmid": "15502995",
+    "question": "Does the early adopter of drugs exist?",
+    "rank": 2,
+    "ranked_first": "12607120",
+    "words_found": [
+      "drugs",
+      "early"
+    ],
+    "words_missing": [
+      "adopter",
+      "does",
+      "exist"
+    ]
+  },
+  {
+    "pmid": "16735905",
+    "question": "Does the severity of obstructive sleep apnea predict patients requiring high continuous positive airway pressure?",
+    "rank": 2,
+    "ranked_first": "23386371",
+    "words_found": [
+      "airway",
+      "apnea",
+      "continuous",
+      "high",
+      "obstructive",
+      "patients",
+      "positive",
+      "pressure",
+      "severity",
+      "sleep"
+    ],
+    "words_missing": [
+      "does",
+      "predict",
+      "requiring"
+    ]
+  },
+  {
+    "pmid": "17598882",
+    "question": "Is breast cancer prognosis inherited?",
+    "rank": 2,
+    "ranked_first": "23234860",
+    "words_found": [
+      "breast",
+      "cancer",
+      "prognosis"
+    ],
+    "words_missing": [
+      "inherited"
+    ]
+  },
+  {
+    "pmid": "18284441",
+    "question": "Expression of c-kit protooncogen in hepatitis B virus-induced chronic hepatitis, cirrhosis and hepatocellular carcinoma: has it a diagnostic role?",
+    "rank": 2,
+    "ranked_first": "11926574",
+    "words_found": [
+      "chronic",
+      "cirrhosis",
+      "expression",
+      "hepatitis",
+      "kit"
+    ],
+    "words_missing": [
+      "carcinoma",
+      "diagnostic",
+      "hepatocellular",
+      "induced",
+      "protooncogen",
+      "role",
+      "virus"
+    ]
+  },
+  {
+    "pmid": "20121683",
+    "question": "Are patients willing participants in the new wave of community-based medical education in regional and rural Australia?",
+    "rank": 2,
+    "ranked_first": "22117569",
+    "words_found": [
+      "based",
+      "community",
+      "education",
+      "medical",
+      "new",
+      "patients",
+      "regional",
+      "rural"
+    ],
+    "words_missing": [
+      "australia",
+      "participants",
+      "wave",
+      "willing"
+    ]
+  },
+  {
+    "pmid": "20337874",
+    "question": "Delayed diagnosis of anorectal malformations: are current guidelines sufficient?",
+    "rank": 2,
+    "ranked_first": "27896825",
+    "words_found": [
+      "delayed",
+      "diagnosis"
+    ],
+    "words_missing": [
+      "anorectal",
+      "current",
+      "guidelines",
+      "malformations",
+      "sufficient"
+    ]
+  },
+  {
+    "pmid": "21849531",
+    "question": "Does growth hormone replacement therapy reduce mortality in adults with growth hormone deficiency?",
+    "rank": 2,
+    "ranked_first": "24270957",
+    "words_found": [
+      "adults",
+      "deficiency",
+      "growth",
+      "hormone",
+      "mortality"
+    ],
+    "words_missing": [
+      "does",
+      "reduce",
+      "replacement",
+      "therapy"
+    ]
+  },
+  {
+    "pmid": "22154448",
+    "question": "Epidural analgesia for surgical treatment of peritoneal carcinomatosis: a risky technique?",
+    "rank": 2,
+    "ranked_first": "23690198",
+    "words_found": [
+      "analgesia",
+      "epidural"
+    ],
+    "words_missing": [
+      "carcinomatosis",
+      "peritoneal",
+      "risky",
+      "surgical",
+      "technique",
+      "treatment"
+    ]
+  },
+  {
+    "pmid": "22825590",
+    "question": "Are behavioural risk factors to be blamed for the conversion from optimal blood pressure to hypertensive status in Black South Africans?",
+    "rank": 2,
+    "ranked_first": "25150098",
+    "words_found": [
+      "africans",
+      "blood",
+      "factors",
+      "hypertensive",
+      "optimal",
+      "pressure",
+      "risk",
+      "south"
+    ],
+    "words_missing": [
+      "behavioural",
+      "black",
+      "blamed",
+      "conversion",
+      "status"
+    ]
+  },
+  {
+    "pmid": "23361217",
+    "question": "Does the type of tibial component affect mechanical alignment in unicompartmental knee replacement?",
+    "rank": 2,
+    "ranked_first": "15687156",
+    "words_found": [
+      "alignment",
+      "component",
+      "knee",
+      "mechanical",
+      "tibial",
+      "type",
+      "unicompartmental"
+    ],
+    "words_missing": [
+      "affect",
+      "does",
+      "replacement"
+    ]
+  },
+  {
+    "pmid": "24098953",
+    "question": "Are IgM-enriched immunoglobulins an effective adjuvant in septic VLBW infants?",
+    "rank": 2,
+    "ranked_first": "19322056",
+    "words_found": [
+      "igm",
+      "infants",
+      "vlbw"
+    ],
+    "words_missing": [
+      "adjuvant",
+      "effective",
+      "enriched",
+      "immunoglobulins",
+      "septic"
+    ]
+  },
+  {
+    "pmid": "24298614",
+    "question": "Is the 7th TNM edition suitable for biological predictor in early gastric cancer?",
+    "rank": 2,
+    "ranked_first": "20674150",
+    "words_found": [
+      "cancer",
+      "early",
+      "gastric",
+      "tnm"
+    ],
+    "words_missing": [
+      "7th",
+      "biological",
+      "edition",
+      "predictor",
+      "suitable"
+    ]
+  },
+  {
+    "pmid": "24434052",
+    "question": "Are we seeing the effects of public awareness campaigns?",
+    "rank": 2,
+    "ranked_first": "20488985",
+    "words_found": [
+      "awareness",
+      "campaigns"
+    ],
+    "words_missing": [
+      "effects",
+      "public",
+      "seeing"
+    ]
+  },
+  {
+    "pmid": "25604390",
+    "question": "Aberrant loss of dickkopf-3 in gastric cancer: can it predict lymph node metastasis preoperatively?",
+    "rank": 2,
+    "ranked_first": "25859857",
+    "words_found": [
+      "cancer",
+      "dickkopf",
+      "gastric",
+      "loss",
+      "lymph",
+      "metastasis",
+      "node"
+    ],
+    "words_missing": [
+      "aberrant",
+      "predict",
+      "preoperatively"
+    ]
+  },
+  {
+    "pmid": "26879871",
+    "question": "Does depression diagnosis and antidepressant prescribing vary by location?",
+    "rank": 2,
+    "ranked_first": "23497210",
+    "words_found": [
+      "antidepressant",
+      "depression",
+      "diagnosis"
+    ],
+    "words_missing": [
+      "does",
+      "location",
+      "prescribing",
+      "vary"
+    ]
+  },
+  {
+    "pmid": "27050505",
+    "question": "Does angiotensin-converting enzyme-1 (ACE-1) gene polymorphism lead to chronic kidney disease among hypertensive patients?",
+    "rank": 2,
+    "ranked_first": "8521557",
+    "words_found": [
+      "ace",
+      "disease",
+      "gene",
+      "hypertensive",
+      "kidney",
+      "patients",
+      "polymorphism"
+    ],
+    "words_missing": [
+      "angiotensin",
+      "chronic",
+      "converting",
+      "does",
+      "enzyme",
+      "lead"
+    ]
+  },
+  {
+    "pmid": "27338535",
+    "question": "Do risk calculators accurately predict surgical site occurrences?",
+    "rank": 2,
+    "ranked_first": "23806388",
+    "words_found": [
+      "risk",
+      "site",
+      "surgical"
+    ],
+    "words_missing": [
+      "accurately",
+      "calculators",
+      "occurrences",
+      "predict"
+    ]
+  },
+  {
+    "pmid": "29112560",
+    "question": "Is the Distance Worth It?",
+    "rank": 2,
+    "ranked_first": "26370095",
+    "words_found": [
+      "distance"
+    ],
+    "words_missing": [
+      "worth"
+    ]
+  },
+  {
+    "pmid": "8200238",
+    "question": "Must early postoperative oral intake be limited to laparoscopy?",
+    "rank": 2,
+    "ranked_first": "20156655",
+    "words_found": [
+      "early",
+      "postoperative"
+    ],
+    "words_missing": [
+      "intake",
+      "laparoscopy",
+      "limited",
+      "oral"
+    ]
+  }
+]
