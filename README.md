@@ -16,7 +16,7 @@ The retrieval underneath is chosen by measurement: three methods compared on 1,0
 
 BM25 beats the hybrid by 0.044 MRR (95% CI 0.033–0.055; paired permutation test, Holm-corrected p < 0.001), so the agent uses BM25. Fusing in a weaker retriever made results worse.
 
-**Where it fails:** short questions. BM25 misses 8.5% of questions of 11 words or fewer, against 2.2% of those with 15 or more (difference 6.3 points, 95% CI 3.2 to 9.5). [Full error analysis](docs/retrieval-errors.md).
+**Where it fails:** short questions. BM25 misses 8.5% of questions of 11 words or fewer, against 2.2% of those with 15 or more (difference 6.3 points, 95% CI 3.2 to 9.5). In 43 of the 53 misses, the question and the abstract name the same thing differently, such as "polymyalgia rheumatica" and "PMR". [Full error analysis](docs/retrieval-errors.md).
 
 Full numbers: [`results/retrieval.json`](results/retrieval.json).
 
@@ -57,6 +57,7 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 - [ ] Add distractor abstracts and measure how recall falls as the corpus grows
 - [ ] Compare a neural embedding model
 - [x] Break errors down by [question type and length](docs/retrieval-errors.md)
-- [ ] Read the 53 questions BM25 misses and sort them by cause
+- [x] Read the 53 questions BM25 misses and [sort them by cause](docs/retrieval-errors.md#why-search-misses-exploratory)
+- [ ] Check a sample of those labels by hand
 
 Data: PubMedQA (Jin et al., 2019), MIT licence.

@@ -2,7 +2,7 @@
 
 **Short ones.** BM25 misses 8.5% of questions of 11 words or fewer, against 2.2% of those with 15 or more. How the question is phrased made no detectable difference.
 
-The [plan](retrieval-errors-plan.md) was committed before these results. **Still to do:** reading the 53 misses and sorting them by cause.
+The [plan](retrieval-errors-plan.md) was committed before these results. The section on causes is exploratory.
 
 ```bash
 evidence-agent errors   # reproduces every number, saved in results/retrieval_errors.json
@@ -43,12 +43,38 @@ Recall@1 with 95% CI. Descriptive only, no tests.
 
 All three do worse on short questions, and BM25 leads in every band. So sending short questions to one of the other two methods would not help.
 
+## Why search misses (exploratory)
+
+**Mostly because the question and the abstract name the same thing differently.** All 53 misses were read and given one main cause:
+
+| Main cause | Misses | Example |
+|---|---|---|
+| Different words | 17 | "undescended testes" is "cryptorchidism" |
+| Abbreviation | 13 | "polymyalgia rheumatica" is only ever "PMR" |
+| Word form | 13 | "Korea" is "Korean" |
+| Vague question | 5 | "Is it better to be big?", about hospital mergers |
+| Close competitor | 5 | two abstracts about amblyopia |
+
+The first three add up to 43 of 53 (81%). BM25 only matches identical words, so to it "PMR" and "polymyalgia rheumatica" have nothing in common. The labels were made by Claude and have not been checked by a person ([guide](miss-causes-guide.md), [labels](../results/miss_causes.csv)).
+
+A count that does not depend on those labels points the same way. On average, an abstract contains 74% of the question's words when it is ranked first, but only 37% when it is missed (a gap of 36 points, 95% CI 30 to 42).
+
+| Question words found in its abstract | Questions | Missed | Recall@1 (95% CI) |
+|---|---|---|---|
+| 0 or 1 | 20 | 18 | 0.100 (0.000–0.250) |
+| 2 or 3 | 108 | 21 | 0.806 (0.731–0.880) |
+| 4 or 5 | 260 | 6 | 0.977 (0.958–0.992) |
+| 6 or more | 612 | 8 | 0.987 (0.977–0.995) |
+
+This also suggests why short questions fail more: with fewer words, one mismatch can remove most of the evidence.
+
 ## What to do with this
 
-Show more than one result for short questions: BM25 has the right abstract in its top 5 for 97.2% of them, against 91.5% at rank 1. Asking the user for a more specific question may also help, but that has not been tested.
+Show more than one result for short questions: BM25 has the right abstract in its top 5 for 97.2% of them, against 91.5% at rank 1. The causes also suggest three fixes, none tested yet: spelling out abbreviations, matching word endings, and a search method that recognises similar meanings.
 
 ## Limits
 
+- The causes were sorted by one reader, an AI, after seeing the data. Some misses fit more than one cause.
 - Length was observed, not assigned. Short questions may also be vaguer or cover more common topics, so adding words to a question might not fix it.
 - These are the same 1,000 questions as the published comparison, not fresh data.
 - Only 1,000 abstracts compete here. The gap could differ on all of PubMed.
