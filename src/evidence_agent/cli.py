@@ -1,13 +1,20 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
-from . import breakdown, misses
+from . import breakdown, fixes, misses
 from .corpus import download, load
 from .evaluate import compare, gold_ranks
 from .retrieval import BM25, LSA, Hybrid, search
+
+
+def save(report: dict, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(report, indent=2))
 
 
 def main() -> None:
@@ -19,6 +26,8 @@ def main() -> None:
     evaluate.add_argument("--out", type=Path, default=Path("results/retrieval.json"))
     errors = commands.add_parser("errors", help="break recall down by question type")
     errors.add_argument("--out", type=Path, default=Path("results/retrieval_errors.json"))
+    fix = commands.add_parser("fixes", help="test word endings and abbreviations")
+    fix.add_argument("--out", type=Path, default=Path("results/fixes.json"))
     args = parser.parse_args()
 
     passages, questions = load(download())
@@ -38,6 +47,12 @@ def main() -> None:
             print("\nWARNING, cited but never retrieved:", ", ".join(answer.unsupported))
         return
 
+    if args.command == "fixes":
+        with Path("results/miss_causes.csv").open(newline="", encoding="utf-8") as file:
+            causes = {row["pmid"]: row["cause"] for row in csv.DictReader(file)}
+        save(fixes.run(passages, questions, causes), args.out)
+        return
+
     lsa = LSA(passages)
     retrievers = {"bm25": bm25, "lsa": lsa, "hybrid": Hybrid(bm25, lsa)}
     if args.command == "errors":
@@ -48,9 +63,7 @@ def main() -> None:
         misses.write(listing, args.out.parent / "misses.json")
     else:
         report = compare(retrievers, questions)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps(report, indent=2))
+    save(report, args.out)
 
 
 if __name__ == "__main__":
