@@ -8,6 +8,7 @@ from .abbreviations import ExpandedBM25
 from .corpus import Passage, Question
 from .evaluate import bootstrap_ci, gold_ranks, holm, paired_permutation_p, recall_at
 from .groups import length
+from .misses import abstract_words
 from .retrieval import BM25, Retriever, split_stems
 
 
@@ -57,6 +58,34 @@ def compare_fixes(
     return report
 
 
+def where_additions_land(
+    plain: BM25, expanded: ExpandedBM25, ranks: dict[str, np.ndarray], questions: list[Question]
+) -> dict:
+    """Exploratory: did the question's own abstract use any form that was added?"""
+    words = abstract_words(plain)
+    counts = {
+        name: {"questions": 0, "fixed": 0, "broken": 0}
+        for name in ("own abstract uses an added form", "own abstract uses none")
+    }
+    for i, question in enumerate(questions):
+        added = expanded.additions(question.text)
+        if not added:
+            continue
+        used = any(plain.words(form) <= words[question.pmid] for form in added)
+        row = counts["own abstract uses an added form" if used else "own abstract uses none"]
+        before, after = ranks["plain"][i] == 1, ranks["abbreviations"][i] == 1
+        row["questions"] += 1
+        row["fixed"] += int(after and not before)
+        row["broken"] += int(before and not after)
+    return counts
+
+
 def run(passages: list[Passage], questions: list[Question], causes: dict[str, str]) -> dict:
-    ranks = {name: gold_ranks(r, questions) for name, r in variants(passages).items()}
-    return compare_fixes(ranks, questions, causes)
+    retrievers = variants(passages)
+    ranks = {name: gold_ranks(r, questions) for name, r in retrievers.items()}
+    return {
+        "fixes": compare_fixes(ranks, questions, causes),
+        "exploratory_additions": where_additions_land(
+            retrievers["plain"], retrievers["abbreviations"], ranks, questions
+        ),
+    }

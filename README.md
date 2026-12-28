@@ -33,6 +33,7 @@ pip install -e ".[agent,dev]"
 evidence-agent search "statins and stroke risk"   # no API key needed
 evidence-agent eval                               # reproduces the table
 evidence-agent errors                             # recall by question type
+evidence-agent fixes                              # word endings and abbreviations
 pytest
 ```
 
@@ -59,6 +60,6 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 - [x] Break errors down by [question type and length](docs/retrieval-errors.md)
 - [x] Read the 53 questions BM25 misses and [sort them by cause](docs/retrieval-errors.md#why-search-misses-exploratory)
 - [ ] Check a sample of those labels by hand
-- [ ] Test two fixes, word endings and abbreviations ([plan](docs/fixes-plan.md), in progress)
+- [x] Test two fixes, [word endings and abbreviations](docs/fixes.md): no clear win, and abbreviations made search worse
 
 Data: PubMedQA (Jin et al., 2019), MIT licence.

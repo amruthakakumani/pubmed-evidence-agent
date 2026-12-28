@@ -1,0 +1,178 @@
+{
+  "fixes": {
+    "plain": {
+      "recall@1": {
+        "mean": 0.947,
+        "ci95": [
+          0.933,
+          0.9600249999999996
+        ]
+      },
+      "recall@5": {
+        "mean": 0.981
+      },
+      "recall@1_short_questions": 0.914572864321608
+    },
+    "word endings": {
+      "recall@1": {
+        "mean": 0.956,
+        "ci95": [
+          0.943,
+          0.968
+        ]
+      },
+      "recall@5": {
+        "mean": 0.987
+      },
+      "recall@1_short_questions": 0.9321608040201005,
+      "difference": {
+        "mean": 0.009,
+        "ci95": [
+          0.0,
+          0.019
+        ]
+      },
+      "p": 0.09199080091990801,
+      "fixed": 16,
+      "broken": 7,
+      "fixed_by_cause": {
+        "abbreviation": 3,
+        "close competitor": 2,
+        "different words": 3,
+        "vague question": 0,
+        "word form": 8
+      },
+      "broken_pmids": [
+        "15597845",
+        "20549895",
+        "18403944",
+        "15995461",
+        "12070552",
+        "18719011",
+        "14713788"
+      ],
+      "p_holm": 0.18398160183981602
+    },
+    "abbreviations": {
+      "recall@1": {
+        "mean": 0.932,
+        "ci95": [
+          0.917,
+          0.947
+        ]
+      },
+      "recall@5": {
+        "mean": 0.98
+      },
+      "recall@1_short_questions": 0.8869346733668342,
+      "difference": {
+        "mean": -0.015,
+        "ci95": [
+          -0.025,
+          -0.005
+        ]
+      },
+      "p": 0.005599440055994401,
+      "fixed": 6,
+      "broken": 21,
+      "fixed_by_cause": {
+        "abbreviation": 3,
+        "close competitor": 1,
+        "different words": 0,
+        "vague question": 0,
+        "word form": 2
+      },
+      "broken_pmids": [
+        "15530261",
+        "27281318",
+        "17008699",
+        "2224269",
+        "23899611",
+        "17601244",
+        "24747511",
+        "24019262",
+        "12947068",
+        "11943048",
+        "18926458",
+        "23375036",
+        "21080127",
+        "24519615",
+        "16392897",
+        "15488260",
+        "10430303",
+        "8111516",
+        "23448747",
+        "23517744",
+        "23719685"
+      ],
+      "p_holm": 0.016798320167983202
+    },
+    "both": {
+      "recall@1": {
+        "mean": 0.945,
+        "ci95": [
+          0.9309750000000001,
+          0.959
+        ]
+      },
+      "recall@5": {
+        "mean": 0.986
+      },
+      "recall@1_short_questions": 0.9095477386934674,
+      "difference": {
+        "mean": -0.002,
+        "ci95": [
+          -0.015,
+          0.011
+        ]
+      },
+      "p": 0.8725127487251275,
+      "fixed": 20,
+      "broken": 22,
+      "fixed_by_cause": {
+        "abbreviation": 5,
+        "close competitor": 3,
+        "different words": 3,
+        "vague question": 0,
+        "word form": 9
+      },
+      "broken_pmids": [
+        "23539689",
+        "9792366",
+        "15530261",
+        "17008699",
+        "20549895",
+        "2224269",
+        "17601244",
+        "24747511",
+        "24019262",
+        "27896825",
+        "23375036",
+        "21080127",
+        "10331115",
+        "24519615",
+        "16392897",
+        "15995461",
+        "12070552",
+        "18719011",
+        "17355582",
+        "10430303",
+        "23517744",
+        "23719685"
+      ],
+      "p_holm": 0.8725127487251275
+    }
+  },
+  "exploratory_additions": {
+    "own abstract uses an added form": {
+      "questions": 400,
+      "fixed": 6,
+      "broken": 1
+    },
+    "own abstract uses none": {
+      "questions": 136,
+      "fixed": 0,
+      "broken": 20
+    }
+  }
+}

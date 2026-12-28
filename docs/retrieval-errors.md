@@ -70,7 +70,7 @@ This also suggests why short questions fail more: with fewer words, one mismatch
 
 ## What to do with this
 
-Show more than one result for short questions: BM25 has the right abstract in its top 5 for 97.2% of them, against 91.5% at rank 1. The causes also suggest three fixes, none tested yet: spelling out abbreviations, matching word endings, and a search method that recognises similar meanings.
+Show more than one result for short questions: BM25 has the right abstract in its top 5 for 97.2% of them, against 91.5% at rank 1. The causes also suggested three fixes. Two have been [tested](fixes.md): matching word endings gave no clear gain, and adding abbreviations made search worse. The third, a search method that recognises similar meanings, has not been tested yet.
 
 ## Limits
 
