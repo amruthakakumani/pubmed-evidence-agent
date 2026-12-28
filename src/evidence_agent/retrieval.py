@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Protocol
 
 import numpy as np
+import snowballstemmer
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.preprocessing import normalize
@@ -18,10 +20,26 @@ class Retriever(Protocol):
     def scores(self, query: str) -> np.ndarray: ...
 
 
+Splitter = Callable[[str], list[str]]
+split_words: Splitter = CountVectorizer(stop_words="english").build_analyzer()
+
+
+def split_stems(text: str) -> list[str]:
+    """Like split_words, but "predict" and "prediction" become the same word."""
+    return snowballstemmer.stemmer("english").stemWords(split_words(text))
+
+
 class BM25:
-    def __init__(self, passages: list[Passage], k1: float = 1.5, b: float = 0.75):
+    def __init__(
+        self,
+        passages: list[Passage],
+        k1: float = 1.5,
+        b: float = 0.75,
+        splitter: Splitter = split_words,
+    ):
         self.passages = passages
-        self._vectorizer = CountVectorizer(stop_words="english")
+        self.splitter = splitter
+        self._vectorizer = CountVectorizer(analyzer=splitter)
         tf = self._vectorizer.fit_transform([p.text for p in passages]).tocsr().astype(float)
         df = np.bincount(tf.indices, minlength=tf.shape[1])
         idf = np.log(1 + (len(passages) - df + 0.5) / (df + 0.5))
@@ -33,8 +51,8 @@ class BM25:
         self._weights = tf
 
     def words(self, text: str) -> set[str]:
-        """The distinct words BM25 sees: lower case, common words removed, no stemming."""
-        return set(self._vectorizer.build_analyzer()(text))
+        """The distinct words BM25 sees: lower case, with common words removed."""
+        return set(self.splitter(text))
 
     def scores(self, query: str) -> np.ndarray:
         q = self._vectorizer.transform([query])

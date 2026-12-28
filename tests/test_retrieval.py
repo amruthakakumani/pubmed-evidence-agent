@@ -3,7 +3,7 @@ import json
 import pytest
 
 from evidence_agent.corpus import Passage, load
-from evidence_agent.retrieval import BM25, LSA, Hybrid, rank_documents, search
+from evidence_agent.retrieval import BM25, LSA, Hybrid, rank_documents, search, split_stems
 
 PASSAGES = [
     Passage("1", "RESULTS", "Statins reduced cholesterol in patients with heart disease."),
@@ -45,3 +45,15 @@ def test_load_leaves_out_the_conclusion(tmp_path):
     passages, questions = load(path)
     assert [(p.section, p.text) for p in passages] == [("METHODS", "a"), ("UNLABELLED", "b")]
     assert questions[0].answer == "yes"
+
+
+def test_stems_match_across_endings_and_plain_words_do_not():
+    passages = [Passage("1", "", "prediction of relapse"), Passage("2", "", "surgery")]
+    assert BM25(passages).scores("Can we predict relapses?").tolist() == [0, 0]
+    stemmed = BM25(passages, splitter=split_stems)
+    assert stemmed.scores("Can we predict relapses?")[0] > 0
+    assert stemmed.scores("Can we predict relapses?")[1] == 0
+
+
+def test_common_words_are_removed_before_stemming():
+    assert split_stems("The hospitals and THE hospital") == ["hospit", "hospit"]
