@@ -59,5 +59,6 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 - [x] Break errors down by [question type and length](docs/retrieval-errors.md)
 - [x] Read the 53 questions BM25 misses and [sort them by cause](docs/retrieval-errors.md#why-search-misses-exploratory)
 - [ ] Check a sample of those labels by hand
+- [ ] Test two fixes, word endings and abbreviations ([plan](docs/fixes-plan.md), in progress)
 
 Data: PubMedQA (Jin et al., 2019), MIT licence.
