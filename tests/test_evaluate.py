@@ -1,15 +1,17 @@
 import numpy as np
+import pytest
 
 from evidence_agent.corpus import Passage, Question
 from evidence_agent.evaluate import (
     bootstrap_ci,
     compare,
+    gold_ranks,
     group_difference,
     holm,
     paired_permutation_p,
     recall_at,
 )
-from evidence_agent.retrieval import BM25
+from evidence_agent.retrieval import BM25, rank_documents
 
 
 def test_recall():
@@ -73,3 +75,28 @@ def test_holm_matches_a_worked_example():
     assert np.allclose(holm([0.04, 0.01, 0.03]), [0.06, 0.03, 0.06])
     assert holm([0.9, 0.8]) == [1.0, 1.0]
     assert holm([]) == []
+
+
+@pytest.mark.parametrize("levels", [3, 1000], ids=["many ties", "few ties"])
+def test_gold_ranks_match_sorting_every_abstract(levels):
+    rng = np.random.default_rng(0)
+    passages = [Passage(str(i // 3), "", "") for i in range(60)]
+
+    class Fixed:
+        def __init__(self):
+            self.passages = passages
+            self.table = {str(q): rng.integers(0, levels, 60) / levels for q in range(20)}
+
+        def scores(self, query):
+            return self.table[query]
+
+    retriever = Fixed()
+    questions = [Question(str(i), str(i), "yes") for i in range(20)]
+    slow = [rank_documents(retriever, q.text).index(q.pmid) + 1 for q in questions]
+    assert gold_ranks(retriever, questions).tolist() == slow
+
+
+def test_gold_ranks_refuse_an_abstract_in_two_places():
+    passages = [Passage(p, "", "word") for p in ("1", "2", "1")]
+    with pytest.raises(ValueError, match="next to each other"):
+        gold_ranks(BM25(passages), [Question("1", "word", "yes")])

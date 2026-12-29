@@ -5,12 +5,28 @@ from __future__ import annotations
 import numpy as np
 
 from .corpus import Question
-from .retrieval import Retriever, rank_documents
+from .retrieval import Retriever
 
 
 def gold_ranks(retriever: Retriever, questions: list[Question]) -> np.ndarray:
-    """1-based rank of each question's source abstract."""
-    return np.array([rank_documents(retriever, q.text).index(q.pmid) + 1 for q in questions])
+    """1-based rank of each question's source abstract.
+
+    Gives the same ranks as retrieval.rank_documents, without sorting every
+    abstract for every question. Each abstract's passages must be next to each
+    other. A tie goes to the abstract that comes first in the collection.
+    """
+    pmids = [p.pmid for p in retriever.passages]
+    starts = [i for i, pmid in enumerate(pmids) if i == 0 or pmid != pmids[i - 1]]
+    position = {pmids[start]: i for i, start in enumerate(starts)}
+    if len(position) != len(starts):
+        raise ValueError("an abstract's passages are not next to each other")
+    ranks = []
+    for question in questions:
+        best = np.maximum.reduceat(retriever.scores(question.text), starts)
+        own = position[question.pmid]
+        ahead = (best > best[own]).sum() + (best[:own] == best[own]).sum()
+        ranks.append(1 + int(ahead))
+    return np.array(ranks)
 
 
 def recall_at(ranks: np.ndarray, k: int) -> np.ndarray:
