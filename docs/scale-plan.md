@@ -19,6 +19,8 @@ The unlabelled part of [PubMedQA](https://huggingface.co/datasets/qiaojin/PubMed
 
 Three small clean-ups, decided now: drop 30 blank sections, keep one copy of each repeated abstract (10 extra copies), and drop the 2 abstracts whose own question is the same as one of the 1,000. The authors' conclusions are left out, as before.
 
+*Added after loading the data, before any search:* this leaves 61,238 extra abstracts, 62,238 in all. The two same-question abstracts turned out to be copies of each other, and of the paper that question came from.
+
 ## Design
 
 - The 1,000 questions stay the same. Only the number of competing abstracts changes.

@@ -6,11 +6,12 @@ build-backend = "setuptools.build_meta"
 name = "evidence-agent"
 version = "0.1.0"
 description = "Agentic RAG over PubMed abstracts, with statistically tested retrieval"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "scikit-learn>=1.4", "snowballstemmer>=2.2"]
 
 [project.optional-dependencies]
 agent = ["anthropic>=1.0"]
+scale = ["pyarrow>=15"]
 dev = ["pytest>=8", "ruff>=0.5"]
 
 [project.scripts]
