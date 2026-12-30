@@ -18,6 +18,10 @@ BM25 beats the hybrid by 0.044 MRR (95% CI 0.033–0.055; paired permutation tes
 
 **Where it fails:** short questions. BM25 misses 8.5% of questions of 11 words or fewer, against 2.2% of those with 15 or more (difference 6.3 points, 95% CI 3.2 to 9.5). In 43 of the 53 misses, the question and the abstract name the same thing differently, such as "polymyalgia rheumatica" and "PMR". [Full error analysis](docs/retrieval-errors.md).
 
+**On a larger collection:** with 62,238 abstracts instead of 1,000, BM25's recall@1 falls to 0.751 (95% CI 0.724–0.777). The other two fall much further. [Full results](docs/scale.md).
+
+![Recall at 1 against collection size for BM25, the hybrid and LSA](docs/scale.svg)
+
 Full numbers: [`results/retrieval.json`](results/retrieval.json).
 
 ## How it works
@@ -29,11 +33,12 @@ Full numbers: [`results/retrieval.json`](results/retrieval.json).
 ## Run it
 
 ```bash
-pip install -e ".[agent,dev]"
+pip install -e ".[agent,scale,dev]"
 evidence-agent search "statins and stroke risk"   # no API key needed
 evidence-agent eval                               # reproduces the table
 evidence-agent errors                             # recall by question type
 evidence-agent fixes                              # word endings and abbreviations
+python -m evidence_agent.scale_run                # 62,238 abstracts, about 10 minutes
 pytest
 ```
 
@@ -46,7 +51,7 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 
 ## Limits
 
-- **The retrieval task is easy.** Each question was written from one abstract and shares its vocabulary, which favours BM25. Only 1,000 abstracts compete, so expect lower scores on all of PubMed.
+- **The retrieval task is easy.** Each question was written from one abstract and shares its vocabulary, which favours BM25. The main table has only 1,000 abstracts competing. Scores fall as more are added, and PubMed is far larger than anything tested here.
 - **LSA is a light dense baseline.** A neural embedding model could change the ranking and has not been tested.
 - **The agent's answers have not been scored yet.** Its loop is tested against a scripted client, not the live model.
 - **The citation check catches invented PMIDs only.** It does not verify that an abstract supports the claim.
@@ -55,7 +60,8 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 ## Next
 
 - [ ] Score the agent's verdicts against the PubMedQA labels, with a majority-class baseline
-- [ ] Add distractor abstracts and measure how recall falls as the corpus grows ([plan](docs/scale-plan.md), in progress)
+- [x] Add distractor abstracts and measure [how recall falls as the corpus grows](docs/scale.md)
+- [ ] Read a sample of the new misses: did another abstract answer the question just as well?
 - [ ] Compare a neural embedding model
 - [x] Break errors down by [question type and length](docs/retrieval-errors.md)
 - [x] Read the 53 questions BM25 misses and [sort them by cause](docs/retrieval-errors.md#why-search-misses-exploratory)

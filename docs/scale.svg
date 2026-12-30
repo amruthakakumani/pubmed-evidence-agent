@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Line chart of recall@1 against collection size for three search methods">
+<style>
+.bg{fill:#ffffff}.title{fill:#191919;font-size:17px;font-weight:600}.name{fill:#191919;font-weight:600}
+.text{fill:#666666}.grid{stroke:#e6e6e6;stroke-width:1}
+.bm25{--c:#257de0}.lsa{--c:#f47230}.hybrid{--c:#00b894}
+.line{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--c);opacity:.12}.dot{fill:var(--c);stroke:#ffffff;stroke-width:2}
+text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}.title,.name{fill:#efefef}.text{fill:#9c9c9c}.grid{stroke:#333333}.dot{stroke:#191919}
+.bm25{--c:#338ced}.lsa{--c:#e76624}.hybrid{--c:#00a888}}
+</style>
+<rect class="bg" width="720" height="400" rx="8"/>
+<text class="title" x="16" y="28">Search gets harder as the collection grows</text>
+<text class="text" x="16" y="49">Questions with the right abstract first. Shaded: 95% interval.</text>
+<line class="grid" x1="56" x2="590" y1="348.0" y2="348.0"/><text class="text" x="48" y="352.0" text-anchor="end">10%</text>
+<line class="grid" x1="56" x2="590" y1="317.3" y2="317.3"/><text class="text" x="48" y="321.3" text-anchor="end">20%</text>
+<line class="grid" x1="56" x2="590" y1="286.7" y2="286.7"/><text class="text" x="48" y="290.7" text-anchor="end">30%</text>
+<line class="grid" x1="56" x2="590" y1="256.0" y2="256.0"/><text class="text" x="48" y="260.0" text-anchor="end">40%</text>
+<line class="grid" x1="56" x2="590" y1="225.3" y2="225.3"/><text class="text" x="48" y="229.3" text-anchor="end">50%</text>
+<line class="grid" x1="56" x2="590" y1="194.7" y2="194.7"/><text class="text" x="48" y="198.7" text-anchor="end">60%</text>
+<line class="grid" x1="56" x2="590" y1="164.0" y2="164.0"/><text class="text" x="48" y="168.0" text-anchor="end">70%</text>
+<line class="grid" x1="56" x2="590" y1="133.3" y2="133.3"/><text class="text" x="48" y="137.3" text-anchor="end">80%</text>
+<line class="grid" x1="56" x2="590" y1="102.7" y2="102.7"/><text class="text" x="48" y="106.7" text-anchor="end">90%</text>
+<line class="grid" x1="56" x2="590" y1="72.0" y2="72.0"/><text class="text" x="48" y="76.0" text-anchor="end">100%</text>
+<text class="text" x="56.0" y="368" text-anchor="middle">1,000</text>
+<text class="text" x="145.6" y="368" text-anchor="middle">2,000</text>
+<text class="text" x="264.0" y="368" text-anchor="middle">5,000</text>
+<text class="text" x="353.6" y="368" text-anchor="middle">10,000</text>
+<text class="text" x="443.3" y="368" text-anchor="middle">20,000</text>
+<text class="text" x="590.0" y="368" text-anchor="middle">62,238</text>
+<text class="text" x="323.0" y="390" text-anchor="middle">Abstracts in the collection (log scale)</text>
+<g class="bm25"><polygon class="band" points="56.0,84.3 145.6,88.7 264.0,97.1 353.6,106.5 443.3,116.8 590.0,140.4 590.0,156.6 443.3,129.7 353.6,117.8 264.0,106.9 145.6,97.5 56.0,92.5"/><polyline class="line" points="56.0,88.3 145.6,93.0 264.0,101.9 353.6,112.1 443.3,123.2 590.0,148.4"/><circle class="dot" r="5" cx="56.0" cy="88.3"/><circle class="dot" r="5" cx="145.6" cy="93.0"/><circle class="dot" r="5" cx="264.0" cy="101.9"/><circle class="dot" r="5" cx="353.6" cy="112.1"/><circle class="dot" r="5" cx="443.3" cy="123.2"/><circle class="dot" r="5" cx="590.0" cy="148.4"/></g>
+<g class="hybrid"><polygon class="band" points="56.0,102.4 145.6,123.3 264.0,167.2 353.6,198.0 443.3,225.1 590.0,256.0 590.0,274.1 443.3,242.3 353.6,214.7 264.0,183.2 145.6,136.8 56.0,114.6"/><polyline class="line" points="56.0,108.2 145.6,130.1 264.0,175.3 353.6,206.5 443.3,233.9 590.0,265.2"/><circle class="dot" r="5" cx="56.0" cy="108.2"/><circle class="dot" r="5" cx="145.6" cy="130.1"/><circle class="dot" r="5" cx="264.0" cy="175.3"/><circle class="dot" r="5" cx="353.6" cy="206.5"/><circle class="dot" r="5" cx="443.3" cy="233.9"/><circle class="dot" r="5" cx="590.0" cy="265.2"/></g>
+<g class="lsa"><polygon class="band" points="56.0,126.0 145.6,176.0 264.0,241.4 353.6,277.8 443.3,305.2 590.0,332.7 590.0,345.5 443.3,319.3 353.6,293.3 264.0,258.0 145.6,192.5 56.0,141.0"/><polyline class="line" points="56.0,133.3 145.6,184.2 264.0,249.8 353.6,285.8 443.3,312.4 590.0,339.1"/><circle class="dot" r="5" cx="56.0" cy="133.3"/><circle class="dot" r="5" cx="145.6" cy="184.2"/><circle class="dot" r="5" cx="264.0" cy="249.8"/><circle class="dot" r="5" cx="353.6" cy="285.8"/><circle class="dot" r="5" cx="443.3" cy="312.4"/><circle class="dot" r="5" cx="590.0" cy="339.1"/></g>
+<text class="name" x="604" y="152.4">BM25 75.1%</text>
+<text class="name" x="604" y="269.2">Hybrid 37.0%</text>
+<text class="name" x="604" y="343.1">LSA 12.9%</text>
+</svg>
