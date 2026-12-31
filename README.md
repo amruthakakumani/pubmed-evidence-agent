@@ -61,7 +61,7 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 
 - [ ] Score the agent's verdicts against the PubMedQA labels, with a majority-class baseline
 - [x] Add distractor abstracts and measure [how recall falls as the corpus grows](docs/scale.md)
-- [ ] Read a sample of the new misses: did another abstract answer the question just as well?
+- [ ] Read a sample of the new misses: did another abstract answer the question just as well? ([plan](docs/alternatives-plan.md), in progress)
 - [ ] Compare a neural embedding model
 - [x] Break errors down by [question type and length](docs/retrieval-errors.md)
 - [x] Read the 53 questions BM25 misses and [sort them by cause](docs/retrieval-errors.md#why-search-misses-exploratory)
