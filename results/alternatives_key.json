@@ -1,0 +1,542 @@
+[
+ {
+  "item": 1,
+  "kind": "miss",
+  "question_pmid": "25819796",
+  "shown_pmid": "11679305"
+ },
+ {
+  "item": 2,
+  "kind": "miss",
+  "question_pmid": "16991071",
+  "shown_pmid": "22310972"
+ },
+ {
+  "item": 3,
+  "kind": "miss",
+  "question_pmid": "26879871",
+  "shown_pmid": "22220929"
+ },
+ {
+  "item": 4,
+  "kind": "miss",
+  "question_pmid": "18359123",
+  "shown_pmid": "19178749"
+ },
+ {
+  "item": 5,
+  "kind": "rank 50",
+  "question_pmid": "17076091",
+  "shown_pmid": "23372269"
+ },
+ {
+  "item": 6,
+  "kind": "source",
+  "question_pmid": "25079920",
+  "shown_pmid": "25079920"
+ },
+ {
+  "item": 7,
+  "kind": "miss",
+  "question_pmid": "15151701",
+  "shown_pmid": "19892628"
+ },
+ {
+  "item": 8,
+  "kind": "miss",
+  "question_pmid": "12684740",
+  "shown_pmid": "19426172"
+ },
+ {
+  "item": 9,
+  "kind": "miss",
+  "question_pmid": "19575104",
+  "shown_pmid": "18431219"
+ },
+ {
+  "item": 10,
+  "kind": "source",
+  "question_pmid": "23096188",
+  "shown_pmid": "23096188"
+ },
+ {
+  "item": 11,
+  "kind": "miss",
+  "question_pmid": "12238307",
+  "shown_pmid": "10759573"
+ },
+ {
+  "item": 12,
+  "kind": "miss",
+  "question_pmid": "21252642",
+  "shown_pmid": "17240720"
+ },
+ {
+  "item": 13,
+  "kind": "miss",
+  "question_pmid": "28707539",
+  "shown_pmid": "20530985"
+ },
+ {
+  "item": 14,
+  "kind": "miss",
+  "question_pmid": "10473855",
+  "shown_pmid": "15827814"
+ },
+ {
+  "item": 15,
+  "kind": "miss",
+  "question_pmid": "25747932",
+  "shown_pmid": "17867614"
+ },
+ {
+  "item": 16,
+  "kind": "miss",
+  "question_pmid": "19302863",
+  "shown_pmid": "24398761"
+ },
+ {
+  "item": 17,
+  "kind": "source",
+  "question_pmid": "24625433",
+  "shown_pmid": "24625433"
+ },
+ {
+  "item": 18,
+  "kind": "miss",
+  "question_pmid": "12947068",
+  "shown_pmid": "17233804"
+ },
+ {
+  "item": 19,
+  "kind": "source",
+  "question_pmid": "23002947",
+  "shown_pmid": "23002947"
+ },
+ {
+  "item": 20,
+  "kind": "miss",
+  "question_pmid": "14697414",
+  "shown_pmid": "26249125"
+ },
+ {
+  "item": 21,
+  "kind": "miss",
+  "question_pmid": "15000338",
+  "shown_pmid": "9678276"
+ },
+ {
+  "item": 22,
+  "kind": "miss",
+  "question_pmid": "11601252",
+  "shown_pmid": "16698594"
+ },
+ {
+  "item": 23,
+  "kind": "miss",
+  "question_pmid": "24098953",
+  "shown_pmid": "21791928"
+ },
+ {
+  "item": 24,
+  "kind": "rank 50",
+  "question_pmid": "23228527",
+  "shown_pmid": "24863983"
+ },
+ {
+  "item": 25,
+  "kind": "miss",
+  "question_pmid": "18802997",
+  "shown_pmid": "21122498"
+ },
+ {
+  "item": 26,
+  "kind": "miss",
+  "question_pmid": "26418441",
+  "shown_pmid": "18815528"
+ },
+ {
+  "item": 27,
+  "kind": "miss",
+  "question_pmid": "17323047",
+  "shown_pmid": "21532475"
+ },
+ {
+  "item": 28,
+  "kind": "miss",
+  "question_pmid": "24336869",
+  "shown_pmid": "9462191"
+ },
+ {
+  "item": 29,
+  "kind": "miss",
+  "question_pmid": "21084567",
+  "shown_pmid": "11692037"
+ },
+ {
+  "item": 30,
+  "kind": "rank 50",
+  "question_pmid": "17894828",
+  "shown_pmid": "12133028"
+ },
+ {
+  "item": 31,
+  "kind": "miss",
+  "question_pmid": "20337874",
+  "shown_pmid": "8343000"
+ },
+ {
+  "item": 32,
+  "kind": "rank 50",
+  "question_pmid": "16418930",
+  "shown_pmid": "21298629"
+ },
+ {
+  "item": 33,
+  "kind": "miss",
+  "question_pmid": "25043083",
+  "shown_pmid": "20139332"
+ },
+ {
+  "item": 34,
+  "kind": "miss",
+  "question_pmid": "24922528",
+  "shown_pmid": "24018228"
+ },
+ {
+  "item": 35,
+  "kind": "miss",
+  "question_pmid": "23571528",
+  "shown_pmid": "16145304"
+ },
+ {
+  "item": 36,
+  "kind": "rank 50",
+  "question_pmid": "22205377",
+  "shown_pmid": "9300526"
+ },
+ {
+  "item": 37,
+  "kind": "miss",
+  "question_pmid": "24019262",
+  "shown_pmid": "21989033"
+ },
+ {
+  "item": 38,
+  "kind": "miss",
+  "question_pmid": "21952349",
+  "shown_pmid": "23850844"
+ },
+ {
+  "item": 39,
+  "kind": "miss",
+  "question_pmid": "17598882",
+  "shown_pmid": "10093689"
+ },
+ {
+  "item": 40,
+  "kind": "miss",
+  "question_pmid": "26215326",
+  "shown_pmid": "17826408"
+ },
+ {
+  "item": 41,
+  "kind": "miss",
+  "question_pmid": "16392897",
+  "shown_pmid": "15854230"
+ },
+ {
+  "item": 42,
+  "kind": "miss",
+  "question_pmid": "16266387",
+  "shown_pmid": "23319429"
+ },
+ {
+  "item": 43,
+  "kind": "miss",
+  "question_pmid": "22251324",
+  "shown_pmid": "21612841"
+ },
+ {
+  "item": 44,
+  "kind": "source",
+  "question_pmid": "26304701",
+  "shown_pmid": "26304701"
+ },
+ {
+  "item": 45,
+  "kind": "rank 50",
+  "question_pmid": "24614851",
+  "shown_pmid": "19473360"
+ },
+ {
+  "item": 46,
+  "kind": "miss",
+  "question_pmid": "8111516",
+  "shown_pmid": "14594100"
+ },
+ {
+  "item": 47,
+  "kind": "miss",
+  "question_pmid": "19430778",
+  "shown_pmid": "26133255"
+ },
+ {
+  "item": 48,
+  "kind": "miss",
+  "question_pmid": "23860049",
+  "shown_pmid": "21406706"
+ },
+ {
+  "item": 49,
+  "kind": "miss",
+  "question_pmid": "12855939",
+  "shown_pmid": "24321877"
+ },
+ {
+  "item": 50,
+  "kind": "miss",
+  "question_pmid": "28407529",
+  "shown_pmid": "21446046"
+ },
+ {
+  "item": 51,
+  "kind": "miss",
+  "question_pmid": "27281318",
+  "shown_pmid": "25034831"
+ },
+ {
+  "item": 52,
+  "kind": "rank 50",
+  "question_pmid": "12690589",
+  "shown_pmid": "16827630"
+ },
+ {
+  "item": 53,
+  "kind": "source",
+  "question_pmid": "11411430",
+  "shown_pmid": "11411430"
+ },
+ {
+  "item": 54,
+  "kind": "miss",
+  "question_pmid": "26485091",
+  "shown_pmid": "25023755"
+ },
+ {
+  "item": 55,
+  "kind": "rank 50",
+  "question_pmid": "27044366",
+  "shown_pmid": "21739205"
+ },
+ {
+  "item": 56,
+  "kind": "source",
+  "question_pmid": "23495128",
+  "shown_pmid": "23495128"
+ },
+ {
+  "item": 57,
+  "kind": "miss",
+  "question_pmid": "27136599",
+  "shown_pmid": "26008960"
+ },
+ {
+  "item": 58,
+  "kind": "miss",
+  "question_pmid": "10966943",
+  "shown_pmid": "22712767"
+ },
+ {
+  "item": 59,
+  "kind": "rank 50",
+  "question_pmid": "26113007",
+  "shown_pmid": "26798065"
+ },
+ {
+  "item": 60,
+  "kind": "rank 50",
+  "question_pmid": "21745056",
+  "shown_pmid": "26531844"
+ },
+ {
+  "item": 61,
+  "kind": "rank 50",
+  "question_pmid": "17259061",
+  "shown_pmid": "21059135"
+ },
+ {
+  "item": 62,
+  "kind": "rank 50",
+  "question_pmid": "7547656",
+  "shown_pmid": "22936194"
+ },
+ {
+  "item": 63,
+  "kind": "rank 50",
+  "question_pmid": "10375486",
+  "shown_pmid": "17876735"
+ },
+ {
+  "item": 64,
+  "kind": "miss",
+  "question_pmid": "26717802",
+  "shown_pmid": "22091672"
+ },
+ {
+  "item": 65,
+  "kind": "source",
+  "question_pmid": "25752912",
+  "shown_pmid": "25752912"
+ },
+ {
+  "item": 66,
+  "kind": "miss",
+  "question_pmid": "26864326",
+  "shown_pmid": "19318963"
+ },
+ {
+  "item": 67,
+  "kind": "source",
+  "question_pmid": "24519615",
+  "shown_pmid": "24519615"
+ },
+ {
+  "item": 68,
+  "kind": "rank 50",
+  "question_pmid": "24433626",
+  "shown_pmid": "24220684"
+ },
+ {
+  "item": 69,
+  "kind": "miss",
+  "question_pmid": "24669960",
+  "shown_pmid": "21613273"
+ },
+ {
+  "item": 70,
+  "kind": "source",
+  "question_pmid": "26556589",
+  "shown_pmid": "26556589"
+ },
+ {
+  "item": 71,
+  "kind": "source",
+  "question_pmid": "19237087",
+  "shown_pmid": "19237087"
+ },
+ {
+  "item": 72,
+  "kind": "rank 50",
+  "question_pmid": "16971978",
+  "shown_pmid": "10972587"
+ },
+ {
+  "item": 73,
+  "kind": "miss",
+  "question_pmid": "12070552",
+  "shown_pmid": "17298306"
+ },
+ {
+  "item": 74,
+  "kind": "miss",
+  "question_pmid": "25982163",
+  "shown_pmid": "21962263"
+ },
+ {
+  "item": 75,
+  "kind": "source",
+  "question_pmid": "27818079",
+  "shown_pmid": "27818079"
+ },
+ {
+  "item": 76,
+  "kind": "source",
+  "question_pmid": "17208539",
+  "shown_pmid": "17208539"
+ },
+ {
+  "item": 77,
+  "kind": "miss",
+  "question_pmid": "12848629",
+  "shown_pmid": "11716339"
+ },
+ {
+  "item": 78,
+  "kind": "miss",
+  "question_pmid": "12595848",
+  "shown_pmid": "17996172"
+ },
+ {
+  "item": 79,
+  "kind": "miss",
+  "question_pmid": "26237424",
+  "shown_pmid": "23691967"
+ },
+ {
+  "item": 80,
+  "kind": "miss",
+  "question_pmid": "25756710",
+  "shown_pmid": "9639173"
+ },
+ {
+  "item": 81,
+  "kind": "miss",
+  "question_pmid": "17051586",
+  "shown_pmid": "17929627"
+ },
+ {
+  "item": 82,
+  "kind": "miss",
+  "question_pmid": "17329379",
+  "shown_pmid": "12749648"
+ },
+ {
+  "item": 83,
+  "kind": "source",
+  "question_pmid": "25699562",
+  "shown_pmid": "25699562"
+ },
+ {
+  "item": 84,
+  "kind": "miss",
+  "question_pmid": "22867778",
+  "shown_pmid": "21447843"
+ },
+ {
+  "item": 85,
+  "kind": "miss",
+  "question_pmid": "20064872",
+  "shown_pmid": "23842460"
+ },
+ {
+  "item": 86,
+  "kind": "miss",
+  "question_pmid": "16735905",
+  "shown_pmid": "23287823"
+ },
+ {
+  "item": 87,
+  "kind": "miss",
+  "question_pmid": "9488747",
+  "shown_pmid": "9662304"
+ },
+ {
+  "item": 88,
+  "kind": "source",
+  "question_pmid": "17312514",
+  "shown_pmid": "17312514"
+ },
+ {
+  "item": 89,
+  "kind": "miss",
+  "question_pmid": "28143468",
+  "shown_pmid": "23557499"
+ },
+ {
+  "item": 90,
+  "kind": "miss",
+  "question_pmid": "14551704",
+  "shown_pmid": "15477434"
+ }
+]
