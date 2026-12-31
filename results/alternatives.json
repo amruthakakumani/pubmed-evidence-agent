@@ -1,0 +1,35 @@
+{
+  "counts": {
+    "miss": {
+      "answers": 8,
+      "related": 37,
+      "unrelated": 15
+    },
+    "source": {
+      "answers": 15,
+      "related": 0,
+      "unrelated": 0
+    },
+    "rank 50": {
+      "answers": 0,
+      "related": 3,
+      "unrelated": 12
+    }
+  },
+  "misses_that_answer": {
+    "mean": 0.13333333333333333,
+    "ci95": [
+      0.05,
+      0.21666666666666667
+    ]
+  },
+  "recall@1": 0.751,
+  "adjusted_recall@1": {
+    "mean": 0.7842,
+    "ci95": [
+      0.76345,
+      0.80495
+    ]
+  },
+  "grading_is_reliable": true
+}

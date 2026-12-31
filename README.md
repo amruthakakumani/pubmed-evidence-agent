@@ -18,7 +18,7 @@ BM25 beats the hybrid by 0.044 MRR (95% CI 0.033–0.055; paired permutation tes
 
 **Where it fails:** short questions. BM25 misses 8.5% of questions of 11 words or fewer, against 2.2% of those with 15 or more (difference 6.3 points, 95% CI 3.2 to 9.5). In 43 of the 53 misses, the question and the abstract name the same thing differently, such as "polymyalgia rheumatica" and "PMR". [Full error analysis](docs/retrieval-errors.md).
 
-**On a larger collection:** with 62,238 abstracts instead of 1,000, BM25's recall@1 falls to 0.751 (95% CI 0.724–0.777). The other two fall much further. [Full results](docs/scale.md).
+**On a larger collection:** with 62,238 abstracts instead of 1,000, BM25's recall@1 falls to 0.751 (95% CI 0.724–0.777). The other two fall much further. In a blind check, 13% of BM25's misses turned out to be good answers from another abstract. [Full results](docs/scale.md) and [the check](docs/alternatives.md).
 
 ![Recall at 1 against collection size for BM25, the hybrid and LSA](docs/scale.svg)
 
@@ -61,7 +61,7 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 
 - [ ] Score the agent's verdicts against the PubMedQA labels, with a majority-class baseline
 - [x] Add distractor abstracts and measure [how recall falls as the corpus grows](docs/scale.md)
-- [ ] Read a sample of the new misses: did another abstract answer the question just as well? ([plan](docs/alternatives-plan.md), in progress)
+- [x] Read a sample of the new misses: [did another abstract answer the question?](docs/alternatives.md) In 8 of 60, yes
 - [ ] Compare a neural embedding model
 - [x] Break errors down by [question type and length](docs/retrieval-errors.md)
 - [x] Read the 53 questions BM25 misses and [sort them by cause](docs/retrieval-errors.md#why-search-misses-exploratory)

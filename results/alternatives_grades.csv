@@ -1,0 +1,91 @@
+item,grade,reason
+1,unrelated,"side of epilepsy, not reading"
+2,related,"tear size and shoulder shape, not work"
+3,related,"varies by ethnicity, not location"
+4,unrelated,mentoring programme costs
+5,related,"sleep apnea treatment use, not fitness"
+6,answers,recall and understanding measured in parents
+7,unrelated,"journal peer review, not quality of care"
+8,related,"craving by genotype, not the model asked about"
+9,unrelated,"objects in the nose, no migration"
+10,answers,MRI of the secondary physis in the condition
+11,related,"travel vaccines, not elderly people in Austria"
+12,unrelated,situation awareness in air traffic control
+13,related,"fat area measured, but not compared with volume"
+14,related,no group without pylorus preservation
+15,related,"urban disease risk in India, no timing"
+16,related,"same glue, but for hernias"
+17,answers,noise compared between the two devices
+18,related,"value of side effects, not benefit of treatment"
+19,answers,survival by tube and by timing
+20,related,"prostate cancer location, not oligometastases"
+21,unrelated,"knowledge of eye screening, not costs"
+22,answers,endothelin level against severity
+23,unrelated,"brain bleeds and temperature, no immunoglobulins"
+24,unrelated,"fluid drainage, no music"
+25,answers,relapse predicted from calprotectin
+26,unrelated,"family health costs, no colonoscopy"
+27,related,"drug comparison in mice, not delay in diagnosis"
+28,unrelated,"child health records, not assaults"
+29,related,"blood pressure and stroke risk, not home readings"
+30,unrelated,aspirin and ACE inhibitors in heart failure
+31,related,"long-term continence, not late diagnosis"
+32,unrelated,"corneal surgery, not acuity charts"
+33,related,"ACL surgery technique, not tibial slope"
+34,related,"peers and parents, but not puberty"
+35,answers,skin conductance against reported hot flashes
+36,related,"suicide in doctors, not social exclusion"
+37,unrelated,chest pain score
+38,answers,randomised trial of the same treatment
+39,related,"breast cancer screening costs, not inheritance"
+40,related,"effect of preterm twins, not how the birth presented"
+41,related,"PCR analysis methods, not BCR-ABL assays"
+42,answers,asthma by fast food intake
+43,related,"medical residents, not dental students"
+44,answers,randomised trial of the same education
+45,unrelated,brain tumour swelling
+46,related,"doctors and flu vaccination, not surveillance"
+47,related,"harm from the injection, not MRI prediction"
+48,related,"CT contrast in adults, not need for imaging in children"
+49,unrelated,dementia care costs
+50,answers,survival after the same surgery
+51,related,"tunnel angle, not length"
+52,unrelated,job strain and exercise
+53,answers,"follicle count, age and FSH compared"
+54,related,"quality of life, not cost"
+55,unrelated,tonsillectomy
+56,answers,patients asked about using colour
+57,related,"rectal cancer surgery, not gynaecological"
+58,related,"life effects of amblyopia, not whether loss is permanent"
+59,unrelated,tooth retainers
+60,unrelated,burns teaching
+61,unrelated,menthol cigarettes
+62,unrelated,sedation for endoscopy
+63,related,"risk by blocked artery, not regional variation"
+64,related,"lessons from other countries, no direct test of a voluntary programme"
+65,answers,both probabilities compared
+66,related,"admission staff against doctors, no objective score"
+67,answers,gaps measured in three patella positions
+68,unrelated,lung cancer care and HIV
+69,related,"treatment rates, not effect by sex"
+70,answers,tendon response compared in both groups
+71,answers,share of cancers after a missed adenoma
+72,unrelated,eye infection case
+73,related,"signs of infection, antibiotics not tested"
+74,unrelated,timing of oesophageal surgery
+75,answers,outcomes of the same approach
+76,answers,long-term results of both compared
+77,related,"tuberculous meningitis, not enterocolitis"
+78,related,"heart failure and weight, not specialty care"
+79,answers,survival and quality of life by mismatch
+80,unrelated,painkiller prescribing
+81,related,"heart defects and folate, not Down syndrome"
+82,unrelated,"energy needs, not withdrawing treatment"
+83,answers,index against later suicide attempts
+84,answers,personal responsibility reported as a factor in the public's choices
+85,related,"cancer after diagnosis, not prognosis"
+86,related,"sleep apnea after surgery, not pressure needed"
+87,unrelated,baths in labour
+88,answers,seroma measured after the same suture
+89,related,"one performance measure, not whether systems are useful"
+90,related,"stress of interviews, not teaching"
