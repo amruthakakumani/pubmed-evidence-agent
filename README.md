@@ -20,6 +20,8 @@ BM25 beats the hybrid by 0.044 MRR (95% CI 0.033–0.055; paired permutation tes
 
 **On a larger collection:** with 62,238 abstracts instead of 1,000, BM25's recall@1 falls to 0.751 (95% CI 0.724–0.777). The other two fall much further. In a blind check, 13% of BM25's misses turned out to be good answers from another abstract. [Full results](docs/scale.md) and [the check](docs/alternatives.md).
 
+**Can a small pilot predict that fall?** Not well. From 5,000 abstracts, every forecast of BM25's recall@1 was at least 8 points too high, and the statistical model built for it lost to a straight line. BM25 falls because more abstracts compete, while LSA also becomes a worse search. [Forecasts and diagnosis](docs/forecast.md).
+
 ![Recall at 1 against collection size for BM25, the hybrid and LSA](docs/scale.svg)
 
 Full numbers: [`results/retrieval.json`](results/retrieval.json).
@@ -62,6 +64,7 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 - [ ] Score the agent's verdicts against the PubMedQA labels, with a majority-class baseline
 - [x] Add distractor abstracts and measure [how recall falls as the corpus grows](docs/scale.md)
 - [x] Read a sample of the new misses: [did another abstract answer the question?](docs/alternatives.md) In 8 of 60, yes
+- [x] Test whether [a small pilot can forecast](docs/forecast.md) recall at full size: no, not for the first result
 - [ ] Compare a neural embedding model
 - [x] Break errors down by [question type and length](docs/retrieval-errors.md)
 - [x] Read the 53 questions BM25 misses and [sort them by cause](docs/retrieval-errors.md#why-search-misses-exploratory)

@@ -1,0 +1,290 @@
+{
+  "bm25": {
+    "recall@1": {
+      "1000": {
+        "measured": 0.947,
+        "thinned_from_full": 0.9497,
+        "gap_points": -0.3,
+        "ci95": [
+          -1.1,
+          0.5
+        ]
+      },
+      "2000": {
+        "measured": 0.9314,
+        "thinned_from_full": 0.9313,
+        "gap_points": 0.0,
+        "ci95": [
+          -0.7,
+          0.6
+        ]
+      },
+      "5000": {
+        "measured": 0.9024,
+        "thinned_from_full": 0.8971,
+        "gap_points": 0.5,
+        "ci95": [
+          -0.0,
+          1.1
+        ]
+      },
+      "10000": {
+        "measured": 0.8694,
+        "thinned_from_full": 0.864,
+        "gap_points": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ]
+      },
+      "20000": {
+        "measured": 0.8332,
+        "thinned_from_full": 0.8258,
+        "gap_points": 0.7,
+        "ci95": [
+          0.2,
+          1.3
+        ]
+      }
+    },
+    "recall@5": {
+      "1000": {
+        "measured": 0.981,
+        "thinned_from_full": 0.9828,
+        "gap_points": -0.2,
+        "ci95": [
+          -0.6,
+          0.2
+        ]
+      },
+      "2000": {
+        "measured": 0.976,
+        "thinned_from_full": 0.9773,
+        "gap_points": -0.1,
+        "ci95": [
+          -0.4,
+          0.1
+        ]
+      },
+      "5000": {
+        "measured": 0.9656,
+        "thinned_from_full": 0.9674,
+        "gap_points": -0.2,
+        "ci95": [
+          -0.5,
+          0.1
+        ]
+      },
+      "10000": {
+        "measured": 0.9512,
+        "thinned_from_full": 0.9553,
+        "gap_points": -0.4,
+        "ci95": [
+          -0.7,
+          -0.1
+        ]
+      },
+      "20000": {
+        "measured": 0.9318,
+        "thinned_from_full": 0.933,
+        "gap_points": -0.1,
+        "ci95": [
+          -0.4,
+          0.2
+        ]
+      }
+    }
+  },
+  "lsa": {
+    "recall@1": {
+      "1000": {
+        "measured": 0.8,
+        "thinned_from_full": 0.4605,
+        "gap_points": 34.0,
+        "ci95": [
+          31.4,
+          36.6
+        ]
+      },
+      "2000": {
+        "measured": 0.634,
+        "thinned_from_full": 0.3862,
+        "gap_points": 24.8,
+        "ci95": [
+          22.7,
+          26.9
+        ]
+      },
+      "5000": {
+        "measured": 0.4202,
+        "thinned_from_full": 0.3006,
+        "gap_points": 12.0,
+        "ci95": [
+          10.5,
+          13.4
+        ]
+      },
+      "10000": {
+        "measured": 0.3028,
+        "thinned_from_full": 0.2454,
+        "gap_points": 5.7,
+        "ci95": [
+          4.7,
+          6.8
+        ]
+      },
+      "20000": {
+        "measured": 0.2162,
+        "thinned_from_full": 0.1963,
+        "gap_points": 2.0,
+        "ci95": [
+          1.2,
+          2.8
+        ]
+      }
+    },
+    "recall@5": {
+      "1000": {
+        "measured": 0.929,
+        "thinned_from_full": 0.6977,
+        "gap_points": 23.1,
+        "ci95": [
+          20.7,
+          25.6
+        ]
+      },
+      "2000": {
+        "measured": 0.8398,
+        "thinned_from_full": 0.6197,
+        "gap_points": 22.0,
+        "ci95": [
+          19.8,
+          24.3
+        ]
+      },
+      "5000": {
+        "measured": 0.6294,
+        "thinned_from_full": 0.505,
+        "gap_points": 12.4,
+        "ci95": [
+          10.8,
+          14.1
+        ]
+      },
+      "10000": {
+        "measured": 0.4958,
+        "thinned_from_full": 0.4223,
+        "gap_points": 7.4,
+        "ci95": [
+          6.1,
+          8.6
+        ]
+      },
+      "20000": {
+        "measured": 0.3816,
+        "thinned_from_full": 0.3516,
+        "gap_points": 3.0,
+        "ci95": [
+          2.1,
+          3.9
+        ]
+      }
+    }
+  },
+  "hybrid": {
+    "recall@1": {
+      "1000": {
+        "measured": 0.882,
+        "thinned_from_full": 0.8816,
+        "gap_points": 0.0,
+        "ci95": [
+          -1.5,
+          1.5
+        ]
+      },
+      "2000": {
+        "measured": 0.8106,
+        "thinned_from_full": 0.8176,
+        "gap_points": -0.7,
+        "ci95": [
+          -2.1,
+          0.6
+        ]
+      },
+      "5000": {
+        "measured": 0.663,
+        "thinned_from_full": 0.6983,
+        "gap_points": -3.5,
+        "ci95": [
+          -4.9,
+          -2.2
+        ]
+      },
+      "10000": {
+        "measured": 0.5614,
+        "thinned_from_full": 0.5939,
+        "gap_points": -3.2,
+        "ci95": [
+          -4.5,
+          -2.0
+        ]
+      },
+      "20000": {
+        "measured": 0.472,
+        "thinned_from_full": 0.4952,
+        "gap_points": -2.3,
+        "ci95": [
+          -3.4,
+          -1.3
+        ]
+      }
+    },
+    "recall@5": {
+      "1000": {
+        "measured": 0.966,
+        "thinned_from_full": 0.9794,
+        "gap_points": -1.3,
+        "ci95": [
+          -2.1,
+          -0.6
+        ]
+      },
+      "2000": {
+        "measured": 0.9296,
+        "thinned_from_full": 0.9719,
+        "gap_points": -4.2,
+        "ci95": [
+          -5.4,
+          -3.2
+        ]
+      },
+      "5000": {
+        "measured": 0.8338,
+        "thinned_from_full": 0.95,
+        "gap_points": -11.6,
+        "ci95": [
+          -13.3,
+          -9.9
+        ]
+      },
+      "10000": {
+        "measured": 0.757,
+        "thinned_from_full": 0.9043,
+        "gap_points": -14.7,
+        "ci95": [
+          -16.7,
+          -12.8
+        ]
+      },
+      "20000": {
+        "measured": 0.6942,
+        "thinned_from_full": 0.8137,
+        "gap_points": -11.9,
+        "ci95": [
+          -13.7,
+          -10.3
+        ]
+      }
+    }
+  }
+}

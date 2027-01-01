@@ -61,7 +61,7 @@ Short questions lost 24.6 points and long ones 14.2.
 ## Limits
 
 - **A "miss" may still be useful.** Another abstract may answer the question just as well, and here it counts as wrong. A [blind check](alternatives.md) of 60 misses found this in 8 of them.
-- **LSA kept its 256 dimensions at every size.** More dimensions might slow its fall. This is not a verdict on modern neural embeddings, which have not been tested here.
+- **LSA kept its 256 dimensions at every size.** More dimensions might slow its fall: [a later check](forecast.md) found that about half of it comes from LSA itself getting worse, not from crowding. This is not a verdict on modern neural embeddings, which have not been tested here.
 - Each question was written from its own abstract and shares its words, which favours BM25.
 - The intervals cover the choice of questions. The choice of extra abstracts adds the small variation described above.
 - PubMed is far larger than this. The curve should not be extended to its size.
