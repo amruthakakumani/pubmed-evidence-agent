@@ -11,7 +11,7 @@ from typing import NamedTuple
 
 import numpy as np
 from scipy.optimize import minimize
-from scipy.special import betaln, gammaln
+from scipy.special import betaln, digamma, gammaln
 
 
 class RankModel(NamedTuple):
@@ -39,13 +39,21 @@ def fit(ranks: np.ndarray, size: int, start: RankModel | None = None) -> RankMod
         raise ValueError("every rank is 1, so there is nothing to learn from")
     above, count = np.unique(ranks - 1, return_counts=True)
 
-    def loss(log_parameters: np.ndarray) -> float:
+    share, below = count / len(ranks), size - 1 - above
+
+    def loss(log_parameters: np.ndarray) -> tuple[float, np.ndarray]:
+        """Minus the average log chance, with its exact slope in log a and log b."""
         a, b = np.exp(log_parameters)
-        return -float(count @ _log_chance(above, size - 1, a, b)) / len(ranks)
+        both = digamma(a + b) - digamma(size - 1 + a + b)
+        slope_a = share @ (digamma(above + a) - digamma(a) + both)
+        slope_b = share @ (digamma(below + b) - digamma(b) + both)
+        value = share @ _log_chance(above, size - 1, a, b)
+        return -float(value), -np.array([a * slope_a, b * slope_b])
 
     found = minimize(
         loss,
         np.log(start or (0.2, 20.0)),
+        jac=True,
         method="L-BFGS-B",
         bounds=[(-12, 5), (-7, 18)],
     )

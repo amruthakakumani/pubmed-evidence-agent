@@ -31,6 +31,8 @@ def test_fit_does_not_depend_on_the_starting_point():
     pilot = simulated_ranks(0.1, 100, 2_000, 1_000)
     near, far = fit(pilot, 2_000), fit(pilot, 2_000, start=RankModel(2.0, 2.0))
     assert near.recall(1, 60_000) == pytest.approx(far.recall(1, 60_000), abs=0.002)
+    again = fit(pilot, 2_000, start=near)  # starting at the answer must not fail
+    assert again.recall(1, 60_000) == pytest.approx(near.recall(1, 60_000), abs=0.002)
 
 
 def test_impossible_or_uninformative_ranks_are_refused():
