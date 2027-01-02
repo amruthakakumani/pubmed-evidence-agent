@@ -76,6 +76,19 @@ class LSA:
         return self._vectors @ q.ravel()
 
 
+class TfIdf:
+    """What LSA starts from: the same weights and cosine score, with nothing squeezed."""
+
+    def __init__(self, passages: list[Passage]):
+        self.passages = passages
+        self._vectorizer = TfidfVectorizer(stop_words="english", sublinear_tf=True)
+        self._vectors = self._vectorizer.fit_transform([p.text for p in passages])
+
+    def scores(self, query: str) -> np.ndarray:
+        q = self._vectorizer.transform([query])
+        return np.asarray((self._vectors @ q.T).todense()).ravel()
+
+
 class Hybrid:
     """Reciprocal rank fusion. k=60 is the value from the original paper, not tuned here."""
 
