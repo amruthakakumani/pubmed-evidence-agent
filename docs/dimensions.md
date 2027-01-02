@@ -49,6 +49,6 @@ The 256 version gave the same rank as the earlier run for every question.
 ## Limits
 
 - Each question was written from its own abstract and shares its words. That favours methods that keep every word, so LSA may do better on questions in people's own words.
-- Lists longer than 1,024 were not tried. They would need more memory than this machine has, and plain TF-IDF shows where they lead.
+- Lists longer than 1,024 were not tried. The largest one here used about 7 GB of memory, and longer ones need more. Plain TF-IDF shows what is reached with no squeeze at all.
 - Only one seed was used for the other lengths.
 - The result is about LSA and says nothing yet about neural embeddings.
