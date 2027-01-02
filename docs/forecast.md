@@ -43,7 +43,7 @@ The model makes two assumptions. Each question has a fixed share of abstracts th
 | Hybrid | 0.882 | 0.882 | 0.0 (−1.5 to 1.5) | 0.663 | 0.698 | −3.5 (−4.9 to −2.2) |
 
 - **BM25 falls because of crowding.** Thinning reproduces its score to within 1 point at every size. The fixed share holds, so what failed is the beta distribution. Too many questions have a rival that is about 1 in 10,000, which a pilot of 5,000 rarely contains.
-- **LSA itself gets worse.** With only 1,000 abstracts to compete, the version built on the full collection would score 0.461, not 0.800. About half of its 67-point fall is crowding, and the other half is a poorer search. A likely cause is that 256 numbers per abstract have to describe 62 times as many abstracts, but this was not tested.
+- **LSA itself gets worse.** With only 1,000 abstracts to compete, the version built on the full collection would score 0.461, not 0.800. About half of its 67-point fall is crowding, and the other half is a poorer search. The cause is that 256 numbers per passage have to describe 62 times as many abstracts, which [a later experiment](dimensions.md) confirmed.
 - **The hybrid changes too.** Recall@1 looks fine at 1,000, but recall@5 is off by 14.7 points at 10,000. It combines ranks, and LSA's ranks change with size.
 
 ## What it means

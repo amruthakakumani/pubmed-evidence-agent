@@ -22,6 +22,8 @@ BM25 beats the hybrid by 0.044 MRR (95% CI 0.033–0.055; paired permutation tes
 
 **Can a small pilot predict that fall?** Not well. From 5,000 abstracts, every forecast of BM25's recall@1 was at least 8 points too high, and the statistical model built for it lost to a straight line. BM25 falls because more abstracts compete, while LSA also becomes a worse search. [Forecasts and diagnosis](docs/forecast.md).
 
+**Why LSA collapses:** it squeezes each passage into 256 numbers. With 1,024 its recall@1 at full size rises from 0.129 to 0.310, and with no squeeze at all to 0.647, still below BM25. [The experiment](docs/dimensions.md).
+
 ![Recall at 1 against collection size for BM25, the hybrid and LSA](docs/scale.svg)
 
 Full numbers: [`results/retrieval.json`](results/retrieval.json).
@@ -65,6 +67,7 @@ evidence-agent ask "Does aspirin reduce stroke risk?"
 - [x] Add distractor abstracts and measure [how recall falls as the corpus grows](docs/scale.md)
 - [x] Read a sample of the new misses: [did another abstract answer the question?](docs/alternatives.md) In 8 of 60, yes
 - [x] Test whether [a small pilot can forecast](docs/forecast.md) recall at full size: no, not for the first result
+- [x] Find out [why LSA gets worse](docs/dimensions.md) as the collection grows: too few numbers per passage
 - [ ] Compare a neural embedding model
 - [x] Break errors down by [question type and length](docs/retrieval-errors.md)
 - [x] Read the 53 questions BM25 misses and [sort them by cause](docs/retrieval-errors.md#why-search-misses-exploratory)
